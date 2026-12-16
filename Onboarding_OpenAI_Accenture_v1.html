@@ -136,6 +136,28 @@
   .wd.ext:hover .ico{transform:translate(2px,-2px)}
   .pend{display:inline-flex;align-items:center;margin-top:16px;min-height:40px;font-size:13.5px;font-weight:500;background:var(--amb-bg);color:var(--amb);border-radius:999px;padding:0 16px}
   .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  /* ---------- STEPS (license flow) ---------- */
+  .steps{display:grid;gap:12px;margin-top:8px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
+  .step .idx{width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--ink);font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .step .idx.act{background:var(--ink);color:#fff}
+  .step .idx.done{background:var(--ok-bg);color:var(--ok)}
+  .step .body{background:var(--panel2);border-radius:var(--r);padding:22px 26px}
+  .step .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .step h4{font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+  .step .who{font-size:12.5px;font-weight:500;color:var(--mut);white-space:nowrap}
+  .step .who.act{color:var(--pur-d)}
+  .step p{font-size:14px;line-height:1.6;color:var(--ink2);margin-top:8px}
+  .step ul{margin:10px 0 0 18px;font-size:14px;line-height:1.55;color:var(--ink2)}
+  .step li{margin-bottom:6px}
+  .step li::marker{color:var(--mut2)}
+  .step .warn,.step .info{margin-top:14px;padding:14px 18px}
+  .status{list-style:none;margin-top:12px}
+  .status li{display:grid;grid-template-columns:140px 1fr;column-gap:16px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+  .mails{list-style:none;margin-top:12px}
+  .mails li{display:grid;grid-template-columns:minmax(170px,max-content) 1fr;column-gap:20px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+  .mails a{overflow-wrap:anywhere}
+  @media(max-width:620px){.status li,.mails li{grid-template-columns:1fr;row-gap:2px}.step{grid-template-columns:1fr}.step .idx{width:36px;height:36px;font-size:15px}}
   /* ---------- DRAFT: section skeleton not yet written (remove once filled in) ---------- */
   .draftbar{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding:16px 20px;background:var(--amb-bg);border-radius:var(--r-sm);font-size:14px;line-height:1.6;color:#4A3300}
   .draftbar b{color:var(--amb)}
@@ -251,9 +273,19 @@ const F = {sched:"auto", prov:"all", area:"all", sort:"seq"};   // filtros do ca
    Os cards do catálogo original abrem o item de aprendizado no Workday (wd103.myworkday.com/accenture/...).
    ============================================================ */
 const LINK = {
-  reqChatGPT: "",   // botão "Request ChatGPT" do catálogo
-  reqCodex:   "",   // botão "Request Codex" do catálogo
-  catalog:    ""    // página Learning do site Accenture × OpenAI
+  reqChatGPT: "https://support.accenture.com/support_portal?id=acn_sac&spa=1&page=details&category=&sc_cat_id=0955a6232b75661034ccfd665e91bf76",   // botão "Request ChatGPT" do site da parceria
+  reqCodex:   "https://go.accenture.com/codexrequest",   // botão "Request Codex" do site da parceria
+  // post fixado "How to Get or Restore Your ChatGPT Enterprise License" (comunidade OpenAI no Viva Engage), recebido em 16/dez/2026
+  interestList: "https://go.accenture.com/aiaccessexception",
+  wbsLookup:    "https://www.icm.accenture.com/portal/utils/chargecode",   // destino real do link do post (o post usa um redirecionador de rastreio de e-mail)
+  swCatalog:    "https://support.accenture.com/support_portal?id=acn_sac&spa=1&page=softwares&category=top-downloads",
+  chatgpt:      "https://chatgpt.com/",
+  reqStatus:    "https://go.accenture.com/requestorstatusview",
+  learnPaths:   "https://accenture-openai-partnership.accentureanalytics.com/learn/",
+  incident:     "https://support.accenture.com/support_portal?id=it_services_order&articleNumber=KB0094336&sys_id=cafd77e3dbab3780b3535eea4b96198d",
+  secureAi:     "https://in.accenture.com/protectingaccenture/artificial-intelligence/secure-use-of-ai-tools/",
+  catalog:    "https://accenture-openai-partnership.accentureanalytics.com/learn/all-courses/",   // site Accenture × OpenAI → Learn → All courses
+  community:  "https://engage.cloud.microsoft/main/org/accenture.com/groups/eyJfdHlwZSI6Ikdyb3VwIiwiaWQiOiIxODk2NzMxMDMzNjAifQ/all"   // comunidade/fórum OpenAI no Viva Engage
 };
 
 /* ============================================================
@@ -264,7 +296,7 @@ const NAV = [
   {id:"contexto",   draft:true, n:{pt:"Por que agora",             es:"Por qué ahora",              en:"Why now"}},
   {id:"caminho",    draft:true, n:{pt:"O caminho",                 es:"El camino",                  en:"The path"}},
   {id:"apoio",      draft:true, n:{pt:"Comunidade e apoio",        es:"Comunidad y apoyo",          en:"Community and support"}},
-  {id:"acesso",     draft:true, n:{pt:"Pedir acesso",              es:"Solicitar acceso",           en:"Request access"}},
+  {id:"acesso",                n:{pt:"Pedir acesso",              es:"Solicitar acceso",           en:"Request access"}},
   {id:"provedores",             n:{pt:"Provedores de aprendizado", es:"Proveedores de aprendizaje", en:"Learning providers"}},
   {id:"catalogo",               n:{pt:"Encontrar um curso",        es:"Encontrar un curso",         en:"Find a course"}},
   {id:"interno",    draft:true, n:{pt:"Cursos Accenture",          es:"Cursos Accenture",           en:"Accenture courses"}},
@@ -275,9 +307,9 @@ const NAV = [
 const UI = {
   brandH:{pt:"Onboarding OpenAI", es:"Onboarding OpenAI", en:"OpenAI onboarding"},
   brandS:{pt:"Aprendizado · Licenças · Certificações", es:"Aprendizaje · Licencias · Certificaciones", en:"Learning · Licenses · Certifications"},
-  foot:{pt:"Uso interno Accenture · v1 · atualizado em 15/dez/2026",
-        es:"Uso interno Accenture · v1 · actualizado el 15/dic/2026",
-        en:"Accenture internal use · v1 · updated Dec 15, 2026"},
+  foot:{pt:"Uso interno Accenture · v1 · atualizado em 16/dez/2026",
+        es:"Uso interno Accenture · v1 · actualizado el 16/dic/2026",
+        en:"Accenture internal use · v1 · updated Dec 16, 2026"},
   sec:{pt:"Roteiro", es:"Guion", en:"Agenda"},
   draft:{pt:"rascunho", es:"borrador", en:"draft"},
   prev:{pt:"Anterior", es:"Anterior", en:"Previous"},
@@ -315,96 +347,96 @@ const WEBINARS = {
 // m = minutos; ap = duração aproximada (OpenAI Academy mostra "~"); u = link Workday (vazio = a incluir)
 const COURSES = [
   // ---------- OpenAI Academy (12) ----------
-  {id:"aiFound", p:"aca", n:"AI Foundations", m:70, ap:true, a:["found"], u:"",
+  {id:"aiFound", p:"aca", n:"AI Foundations", m:70, ap:true, a:["found"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$42716/rel-task/2998$29489.htmld",
    d:{en:"Build a practical foundation for everyday AI work. Learn to write clearer prompts, add the right context, evaluate responses, use trusted sources when facts matter, and keep human judgment in control before relying on an output.",
       pt:"Crie uma base prática para o trabalho diário com IA. Aprenda a escrever prompts mais claros, dar o contexto certo, avaliar respostas, usar fontes confiáveis quando os fatos importam e manter o julgamento humano no controle antes de confiar em um resultado.",
       es:"Construya una base práctica para el trabajo diario con IA. Aprenda a escribir prompts más claros, dar el contexto adecuado, evaluar respuestas, usar fuentes confiables cuando los hechos importan y mantener el juicio humano al mando antes de confiar en un resultado."}},
-  {id:"appliedFound", p:"aca", n:"Applied AI Foundations", m:80, ap:true, a:["found"], u:"",
+  {id:"appliedFound", p:"aca", n:"Applied AI Foundations", m:80, ap:true, a:["found"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$42559/rel-task/2998$29489.htmld",
    d:{en:"Turn a recurring task into a repeatable AI-assisted workflow. Define the goal, inputs, steps, outputs, and review points; then choose useful capabilities such as reasoning, files, research, or data analysis without losing human accountability.",
       pt:"Transforme uma tarefa recorrente em um fluxo repetível com apoio de IA. Defina objetivo, entradas, etapas, saídas e pontos de revisão; depois escolha as capacidades úteis, como raciocínio, arquivos, pesquisa ou análise de dados, sem perder a responsabilidade humana.",
       es:"Convierta una tarea recurrente en un flujo repetible asistido por IA. Defina objetivo, entradas, pasos, salidas y puntos de revisión; luego elija las capacidades útiles, como razonamiento, archivos, investigación o análisis de datos, sin perder la responsabilidad humana."}},
-  {id:"agentsWf", p:"aca", n:"Agents and Workflows", m:90, ap:true, a:["found"], u:"",
+  {id:"agentsWf", p:"aca", n:"Agents and Workflows", m:90, ap:true, a:["found"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$42417/rel-task/2998$29489.htmld",
    d:{en:"Learn to direct an agent through structured work from context gathering to review. Create clear assignments, provide relevant source material, define boundaries and expected outputs, inspect the result, and turn successful approaches into reusable workflows.",
       pt:"Aprenda a conduzir um agente em um trabalho estruturado, da coleta de contexto à revisão. Crie tarefas claras, forneça o material de origem relevante, defina limites e resultados esperados, inspecione o resultado e transforme o que deu certo em fluxos reutilizáveis.",
       es:"Aprenda a dirigir un agente en un trabajo estructurado, desde la recolección de contexto hasta la revisión. Cree encargos claros, aporte el material de origen relevante, defina límites y resultados esperados, inspeccione el resultado y convierta lo que funcionó en flujos reutilizables."}},
-  {id:"scope", p:"aca", n:"Scope AI Solutions", m:45, ap:true, a:["apps","sales"], u:"",
+  {id:"scope", p:"aca", n:"Scope AI Solutions", m:45, ap:true, a:["apps","sales"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49466/rel-task/2998$29489.htmld",
    d:{en:"Turn a broad business opportunity into a focused AI solution plan. Identify the workflow, users, inputs, constraints, human responsibilities, and useful success measures; then choose a proportionate first release instead of adding unnecessary capability or complexity.",
       pt:"Transforme uma oportunidade de negócio ampla em um plano de solução de IA focado. Identifique o fluxo, os usuários, as entradas, as restrições, as responsabilidades humanas e boas medidas de sucesso; depois escolha uma primeira entrega proporcional, sem capacidade ou complexidade desnecessárias.",
       es:"Convierta una oportunidad de negocio amplia en un plan de solución de IA enfocado. Identifique el flujo, los usuarios, las entradas, las restricciones, las responsabilidades humanas y medidas de éxito útiles; luego elija una primera entrega proporcional, sin capacidad ni complejidad innecesarias."}},
-  {id:"evals", p:"aca", n:"Evaluate AI Applications", m:70, ap:true, a:["apps"], u:"",
+  {id:"evals", p:"aca", n:"Evaluate AI Applications", m:70, ap:true, a:["apps"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49476/rel-task/2998$29489.htmld",
    d:{en:"Design evaluations that measure whether an AI application meets explicit requirements. Build representative cases and graders, inspect passing and failing outputs, diagnose root causes, compare changes on consistent evidence, and catch regressions before release decisions.",
       pt:"Desenhe avaliações que medem se uma aplicação de IA atende a requisitos explícitos. Monte casos representativos e avaliadores, inspecione saídas aprovadas e reprovadas, diagnostique causas-raiz, compare mudanças com evidência consistente e pegue regressões antes de decidir o lançamento.",
       es:"Diseñe evaluaciones que midan si una aplicación de IA cumple requisitos explícitos. Arme casos representativos y evaluadores, inspeccione salidas aprobadas y reprobadas, diagnostique causas raíz, compare cambios con evidencia consistente y detecte regresiones antes de decidir el lanzamiento."}},
-  {id:"agentic", p:"aca", n:"Design and Build Agentic Systems", m:110, ap:true, a:["apps"], u:"",
+  {id:"agentic", p:"aca", n:"Design and Build Agentic Systems", m:110, ap:true, a:["apps"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49486/rel-task/2998$29489.htmld",
    d:{en:"Design agentic systems for bounded multi-step work. Define roles, instructions, tools, state, guardrails, handoffs, escalation, and tracing; then test behavior against reliability and safety requirements while retaining clear human control over consequential decisions.",
       pt:"Projete sistemas agênticos para trabalho de várias etapas com limites claros. Defina papéis, instruções, ferramentas, estado, guardrails, handoffs, escalonamento e rastreamento; depois teste o comportamento contra requisitos de confiabilidade e segurança, mantendo controle humano claro sobre as decisões relevantes.",
       es:"Diseñe sistemas agénticos para trabajo de varios pasos con límites claros. Defina roles, instrucciones, herramientas, estado, guardrails, handoffs, escalamiento y trazabilidad; luego pruebe el comportamiento contra requisitos de confiabilidad y seguridad, manteniendo un control humano claro sobre las decisiones relevantes."}},
-  {id:"rag", p:"aca", n:"Build with Retrieval-Augmented Generation", m:110, ap:true, a:["apps"], u:"",
+  {id:"rag", p:"aca", n:"Build with Retrieval-Augmented Generation", m:110, ap:true, a:["apps"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49506/rel-task/2998$29489.htmld",
    d:{en:"Build applications that answer from relevant source material. Learn the retrieval pipeline from document preparation through indexing, search, context construction, and answer generation; then evaluate retrieval and generation separately to diagnose and improve weak stages.",
       pt:"Construa aplicações que respondem a partir do material de origem relevante. Aprenda o pipeline de recuperação, da preparação de documentos à indexação, busca, montagem de contexto e geração da resposta; depois avalie recuperação e geração separadamente para diagnosticar e melhorar as etapas fracas.",
       es:"Construya aplicaciones que respondan a partir del material de origen relevante. Aprenda el pipeline de recuperación, desde la preparación de documentos hasta la indexación, búsqueda, armado de contexto y generación de la respuesta; luego evalúe recuperación y generación por separado para diagnosticar y mejorar las etapas débiles."}},
-  {id:"optimize", p:"aca", n:"Optimize AI Application Performance", m:45, ap:true, a:["apps"], u:"",
+  {id:"optimize", p:"aca", n:"Optimize AI Application Performance", m:45, ap:true, a:["apps"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49516/rel-task/2998$29489.htmld",
    d:{en:"Use production evidence to improve AI application quality, latency, reliability, and cost. Define meaningful targets, identify where delays occur, compare model and operating tradeoffs, and use efficiency techniques while monitoring whether changes remain safe and useful.",
       pt:"Use evidência de produção para melhorar qualidade, latência, confiabilidade e custo de uma aplicação de IA. Defina metas relevantes, encontre onde estão os atrasos, compare trade-offs de modelo e de operação e aplique técnicas de eficiência, monitorando se as mudanças continuam seguras e úteis.",
       es:"Use evidencia de producción para mejorar calidad, latencia, confiabilidad y costo de una aplicación de IA. Defina metas relevantes, identifique dónde están las demoras, compare trade-offs de modelo y de operación y aplique técnicas de eficiencia, monitoreando si los cambios siguen siendo seguros y útiles."}},
-  {id:"codexStart", p:"aca", n:"Get Started with Codex", m:80, ap:true, a:["codex"], u:"",
+  {id:"codexStart", p:"aca", n:"Get Started with Codex", m:80, ap:true, a:["codex"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49447/rel-task/2998$29489.htmld",
    d:{en:"Use Codex as a coding partner on a well-scoped repository task. Establish project context, boundaries, and completion criteria; guide a manageable plan, inspect code changes, run relevant checks, and communicate the evidence and remaining risks to reviewers.",
       pt:"Use o Codex como parceiro de programação em uma tarefa bem delimitada de um repositório. Defina contexto do projeto, limites e critérios de conclusão; conduza um plano viável, inspecione as mudanças no código, rode as verificações relevantes e comunique a evidência e os riscos restantes aos revisores.",
       es:"Use Codex como compañero de programación en una tarea bien delimitada de un repositorio. Establezca contexto del proyecto, límites y criterios de finalización; guíe un plan manejable, inspeccione los cambios de código, ejecute las verificaciones relevantes y comunique la evidencia y los riesgos restantes a los revisores."}},
-  {id:"codexExt", p:"aca", n:"Extend Codex Workflows", m:90, ap:true, a:["codex"], u:"",
+  {id:"codexExt", p:"aca", n:"Extend Codex Workflows", m:90, ap:true, a:["codex"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49526/rel-task/2998$29489.htmld",
    d:{en:"Turn effective Codex habits into repeatable team practices. Encode repository expectations, create reusable guidance, structure recurring engineering tasks, and preserve clear ownership and review evidence so contributors can deliver consistent, governed results as work becomes more involved.",
       pt:"Transforme bons hábitos com o Codex em práticas repetíveis do time. Registre as expectativas do repositório, crie orientações reutilizáveis, estruture tarefas de engenharia recorrentes e preserve dono claro e evidência de revisão, para que o time entregue resultados consistentes e governados à medida que o trabalho cresce.",
       es:"Convierta buenos hábitos con Codex en prácticas repetibles del equipo. Registre las expectativas del repositorio, cree guías reutilizables, estructure tareas de ingeniería recurrentes y preserve un responsable claro y evidencia de revisión, para que el equipo entregue resultados consistentes y gobernados a medida que el trabajo crece."}},
-  {id:"codexScale", p:"aca", n:"Scale Codex Across Governed Teams and Systems", m:100, ap:true, a:["codex"], u:"",
+  {id:"codexScale", p:"aca", n:"Scale Codex Across Governed Teams and Systems", m:100, ap:true, a:["codex"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49536/rel-task/2998$29489.htmld",
    d:{en:"Coordinate Codex across complex engineering work while preserving integration and review control. Divide changes into owned workstreams, define evidence for each output, combine contributions safely, and establish permissions, oversight, maintenance, and improvement practices for broader adoption.",
       pt:"Coordene o Codex em trabalhos de engenharia complexos sem perder o controle de integração e revisão. Divida as mudanças em frentes com dono, defina a evidência de cada entrega, combine as contribuições com segurança e estabeleça permissões, supervisão, manutenção e melhoria contínua para uma adoção mais ampla.",
       es:"Coordine Codex en trabajos de ingeniería complejos sin perder el control de integración y revisión. Divida los cambios en frentes con responsable, defina la evidencia de cada entrega, combine las contribuciones con seguridad y establezca permisos, supervisión, mantenimiento y mejora continua para una adopción más amplia."}},
-  {id:"leader", p:"aca", n:"AI Leadership", m:180, ap:true, a:["lead"], u:"",
+  {id:"leader", p:"aca", n:"AI Leadership", m:180, ap:true, a:["lead"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$49546/rel-task/2998$29489.htmld",
    d:{en:"Develop an evidence-based strategy and roadmap for one AI initiative. Connect business priorities to value, governance, ownership, adoption, workflow design, and testing; then make a clear recommendation to advance, revise, or stop with the next decision explicit.",
       pt:"Desenvolva uma estratégia e um roadmap baseados em evidência para uma iniciativa de IA. Conecte as prioridades do negócio a valor, governança, ownership, adoção, desenho do fluxo e testes; depois faça uma recomendação clara de avançar, revisar ou parar, com a próxima decisão explícita.",
       es:"Desarrolle una estrategia y un roadmap basados en evidencia para una iniciativa de IA. Conecte las prioridades del negocio con valor, gobernanza, ownership, adopción, diseño del flujo y pruebas; luego haga una recomendación clara de avanzar, revisar o detener, con la próxima decisión explícita."}},
   // ---------- PartnerU (11) ----------
-  {id:"puFound", p:"pu", n:"OpenAI Foundational Knowledge", m:237, a:["found","sales"], u:"",
+  {id:"puFound", p:"pu", n:"OpenAI Foundational Knowledge", m:237, a:["found","sales"], u:"https://wd103.myworkday.com/accenture/d/inst/17816$47352/rel-task/2998$29489.htmld#TABTASKID=2998%2440031",
    d:{en:"Build a shared vocabulary for AI, responsible adoption, and the OpenAI portfolio. Compare ChatGPT, Codex, APIs, retrieval, and agents through business workflows; understand implementation considerations and recognize when a specialist solution or deployment pathway is needed.",
       pt:"Construa um vocabulário comum sobre IA, adoção responsável e o portfólio da OpenAI. Compare ChatGPT, Codex, APIs, recuperação (retrieval) e agentes a partir de fluxos de negócio; entenda as considerações de implementação e reconheça quando é preciso uma solução especializada ou um caminho de implantação.",
       es:"Construya un vocabulario común sobre IA, adopción responsable y el portafolio de OpenAI. Compare ChatGPT, Codex, APIs, recuperación (retrieval) y agentes a partir de flujos de negocio; entienda las consideraciones de implementación y reconozca cuándo se necesita una solución especializada o una ruta de implementación."}},
-  {id:"puConsult", p:"pu", n:"OpenAI Consultative Solutions Practitioner", m:152, a:["sales"], u:"",
+  {id:"puConsult", p:"pu", n:"OpenAI Consultative Solutions Practitioner", m:152, a:["sales"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$45238/rel-task/2998$29489.htmld",
    d:{en:"Discover customer workflow problems, identify accountable stakeholders, and prioritize reviewable AI use cases. Develop measurable value hypotheses, distinguish evidence from assumptions, map suitable OpenAI approaches, and recommend the next validation step before committing to architecture, ROI, or deployment.",
       pt:"Descubra problemas nos fluxos do cliente, identifique os stakeholders responsáveis e priorize casos de uso de IA que possam ser revisados. Formule hipóteses de valor mensuráveis, separe evidência de suposição, mapeie as abordagens OpenAI adequadas e recomende o próximo passo de validação antes de se comprometer com arquitetura, ROI ou implantação.",
       es:"Descubra problemas en los flujos del cliente, identifique a los stakeholders responsables y priorice casos de uso de IA revisables. Formule hipótesis de valor medibles, distinga evidencia de supuestos, mapee los enfoques OpenAI adecuados y recomiende el siguiente paso de validación antes de comprometerse con arquitectura, ROI o implementación."}},
-  {id:"puTech", p:"pu", n:"OpenAI Technical Practitioner", m:147, a:["sales","apps"], u:"",
+  {id:"puTech", p:"pu", n:"OpenAI Technical Practitioner", m:147, a:["sales","apps"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$43418/rel-task/2998$29489.htmld",
    d:{en:"Translate a qualified workflow into technical requirements and a first-pass solution architecture. Compare OpenAI products, models, retrieval, agents, and developer tools; identify data, security, evaluation, and operating dependencies; then prepare a credible recommendation and specialist implementation handoff.",
       pt:"Traduza um fluxo qualificado em requisitos técnicos e uma primeira arquitetura de solução. Compare produtos, modelos, recuperação, agentes e ferramentas de desenvolvimento da OpenAI; identifique dependências de dados, segurança, avaliação e operação; depois prepare uma recomendação crível e o handoff para a implementação especializada.",
       es:"Traduzca un flujo calificado en requisitos técnicos y una primera arquitectura de solución. Compare productos, modelos, recuperación, agentes y herramientas de desarrollo de OpenAI; identifique dependencias de datos, seguridad, evaluación y operación; luego prepare una recomendación creíble y el handoff a la implementación especializada."}},
-  {id:"puChatSol", p:"pu", n:"ChatGPT Solutions Practitioner", m:100, a:["sales"], r:"chatgpt", u:"",
+  {id:"puChatSol", p:"pu", n:"ChatGPT Solutions Practitioner", m:100, a:["sales"], r:"chatgpt", u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$45228/rel-task/2998$29489.htmld",
    d:{en:"Qualify where ChatGPT fits a customer workflow and connect that fit to measurable business value. Map users, inputs, outputs, review responsibilities, and readiness gaps; then prepare a bounded opportunity handoff without assuming workspace configuration or deployment decisions are settled.",
       pt:"Qualifique onde o ChatGPT se encaixa no fluxo do cliente e ligue esse encaixe a valor de negócio mensurável. Mapeie usuários, entradas, saídas, responsáveis pela revisão e lacunas de prontidão; depois prepare um handoff de oportunidade bem delimitado, sem presumir que a configuração do workspace ou as decisões de implantação já estão definidas.",
       es:"Califique dónde encaja ChatGPT en el flujo del cliente y vincule ese encaje con valor de negocio medible. Mapee usuarios, entradas, salidas, responsables de revisión y brechas de preparación; luego prepare un handoff de oportunidad acotado, sin asumir que la configuración del workspace o las decisiones de implementación ya están resueltas."}},
-  {id:"puChatDep", p:"pu", n:"ChatGPT Deployment Practitioner", m:135, a:["lead"], u:"",
+  {id:"puChatDep", p:"pu", n:"ChatGPT Deployment Practitioner", m:135, a:["lead"], u:"https://wd103.myworkday.com/accenture/learning/course/eed5307dcc711001cc5a01af6e5c0000?type=9882927d138b100019b928e75843018d",
    d:{en:"Turn a qualified ChatGPT opportunity into a governed organizational launch. Develop a deployment brief, workspace-readiness checks, activation and enablement plans, success measures, and support ownership; distinguish access and activity from adoption and value before deciding whether to expand.",
       pt:"Transforme uma oportunidade qualificada de ChatGPT em um lançamento organizacional governado. Desenvolva o brief de implantação, as checagens de prontidão do workspace, os planos de ativação e capacitação, as métricas de sucesso e o dono do suporte; diferencie acesso e atividade de adoção e valor antes de decidir expandir.",
       es:"Convierta una oportunidad calificada de ChatGPT en un lanzamiento organizacional gobernado. Desarrolle el brief de implementación, los chequeos de preparación del workspace, los planes de activación y habilitación, las métricas de éxito y el responsable de soporte; distinga acceso y actividad de adopción y valor antes de decidir expandir."}},
-  {id:"puCodexSol", p:"pu", n:"Codex Solutions Practitioner", m:95, a:["sales","codex"], u:"",
+  {id:"puCodexSol", p:"pu", n:"Codex Solutions Practitioner", m:95, a:["sales","codex"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$45169/rel-task/2998$29489.htmld",
    d:{en:"Identify recurring engineering friction and qualify whether Codex can improve the workflow. Connect software-delivery pain to credible business outcomes, address trust and adoption questions, and propose a bounded evaluation with reviewers and evidence before recommending a broader rollout.",
       pt:"Identifique atritos recorrentes de engenharia e qualifique se o Codex pode melhorar o fluxo. Conecte as dores da entrega de software a resultados de negócio críveis, responda às dúvidas de confiança e adoção e proponha uma avaliação delimitada, com revisores e evidência, antes de recomendar um rollout mais amplo.",
       es:"Identifique fricciones recurrentes de ingeniería y califique si Codex puede mejorar el flujo. Conecte los dolores de la entrega de software con resultados de negocio creíbles, responda las dudas de confianza y adopción y proponga una evaluación acotada, con revisores y evidencia, antes de recomendar un rollout más amplio."}},
-  {id:"puCodexDep", p:"pu", n:"Codex Deployment Practitioner", m:128, a:["codex"], u:"",
+  {id:"puCodexDep", p:"pu", n:"Codex Deployment Practitioner", m:128, a:["codex"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$42736/rel-task/2998$29489.htmld",
    d:{en:"Design governed Codex workflows around repository context, runtime permissions, validation, and human review. Practice a bounded code change, plan an engineering-team rollout, and select integrations and deployment depth only when the workflow, safeguards, operating ownership, and evidence justify them.",
       pt:"Desenhe fluxos governados de Codex em torno do contexto do repositório, permissões de execução, validação e revisão humana. Pratique uma mudança de código delimitada, planeje o rollout para um time de engenharia e escolha integrações e profundidade de implantação só quando o fluxo, as salvaguardas, o dono da operação e a evidência justificarem.",
       es:"Diseñe flujos gobernados de Codex en torno al contexto del repositorio, permisos de ejecución, validación y revisión humana. Practique un cambio de código acotado, planifique el rollout para un equipo de ingeniería y elija integraciones y profundidad de implementación solo cuando el flujo, las salvaguardas, el responsable de la operación y la evidencia lo justifiquen."}},
-  {id:"puApiDep", p:"pu", n:"API Deployment Practitioner", m:207, a:["apps"], r:"python", u:"",
+  {id:"puApiDep", p:"pu", n:"API Deployment Practitioner", m:207, a:["apps"], r:"python", u:"https://wd103.myworkday.com/accenture/d/inst/15$370559/17816$43696.htmld",
    d:{en:"Prepare an AI application for production through architecture, API contracts, model selection, secure data handling, retrieval, evaluations, and operational controls. Define observability, fallbacks, support ownership, and readiness evidence; assess advanced or multimodal patterns only when the workflow needs them.",
       pt:"Prepare uma aplicação de IA para produção: arquitetura, contratos de API, escolha de modelo, tratamento seguro de dados, recuperação, avaliações e controles operacionais. Defina observabilidade, fallbacks, dono do suporte e evidência de prontidão; avalie padrões avançados ou multimodais só quando o fluxo precisar deles.",
       es:"Prepare una aplicación de IA para producción: arquitectura, contratos de API, selección de modelo, manejo seguro de datos, recuperación, evaluaciones y controles operativos. Defina observabilidad, fallbacks, responsable de soporte y evidencia de preparación; evalúe patrones avanzados o multimodales solo cuando el flujo los necesite."}},
-  {id:"puCyberSol", p:"pu", n:"OpenAI Cyber Solutions Practitioner", m:66, a:["cyber","sales"], u:"",
+  {id:"puCyberSol", p:"pu", n:"OpenAI Cyber Solutions Practitioner", m:66, a:["cyber","sales"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$47553/rel-task/2998$29489.htmld",
    d:{en:"Qualify authorized defensive security opportunities by examining workflow bottlenecks, target ownership, reviewers, systems, and evidence needs. Position Daybreak and Codex Security, choose an appropriate solution route, and define a credible next step without promising access or automatic remediation.",
       pt:"Qualifique oportunidades autorizadas de segurança defensiva examinando gargalos do fluxo, donos dos alvos, revisores, sistemas e necessidades de evidência. Posicione o Daybreak e o Codex Security, escolha a rota de solução adequada e defina um próximo passo crível, sem prometer acesso nem remediação automática.",
       es:"Califique oportunidades autorizadas de seguridad defensiva examinando cuellos de botella del flujo, responsables de los objetivos, revisores, sistemas y necesidades de evidencia. Posicione Daybreak y Codex Security, elija la ruta de solución adecuada y defina un siguiente paso creíble, sin prometer acceso ni remediación automática."}},
-  {id:"puCyberDep", p:"pu", n:"OpenAI Cyber Deployment Practitioner", m:139, a:["cyber"], u:"",
+  {id:"puCyberDep", p:"pu", n:"OpenAI Cyber Deployment Practitioner", m:139, a:["cyber"], u:"https://wd103.myworkday.com/accenture/email-universal/inst/17816$45218/rel-task/2998$29489.htmld",
    d:{en:"Design a bounded defensive security deployment with explicit authorization, reviewers, evidence standards, and operating ownership. Cover opportunity routing, Codex Security workflow patterns, pilot design, governance, and executive communication while distinguishing candidate findings, validated evidence, proposed fixes, and accepted remediation.",
       pt:"Desenhe uma implantação delimitada de segurança defensiva, com autorização explícita, revisores, padrões de evidência e dono da operação. Cobre roteamento de oportunidades, padrões de fluxo do Codex Security, desenho do piloto, governança e comunicação executiva, separando achados candidatos, evidência validada, correções propostas e remediação aceita.",
       es:"Diseñe una implementación acotada de seguridad defensiva, con autorización explícita, revisores, estándares de evidencia y responsable de la operación. Cubre el ruteo de oportunidades, patrones de flujo de Codex Security, diseño del piloto, gobernanza y comunicación ejecutiva, distinguiendo hallazgos candidatos, evidencia validada, correcciones propuestas y remediación aceptada."}},
-  {id:"puCyberAdv", p:"pu", n:"OpenAI Advanced Cyber Deployment Practitioner", m:255, a:["cyber"], r:"cyber", u:"",
+  {id:"puCyberAdv", p:"pu", n:"OpenAI Advanced Cyber Deployment Practitioner", m:255, a:["cyber"], r:"cyber", u:"https://wd103.myworkday.com/accenture/d/inst/17816$49676/rel-task/2998$29489.htmld#TABTASKID=2998%2440031",
    d:{en:"Build on cyber deployment knowledge with operational Codex Security practice: readiness, controlled scanning, finding review, a bounded fix, CLI workflows, and pull-request integration. Hands-on labs require the specified training repository, approved access, and review gates before consequential actions.",
       pt:"Aprofunde o conhecimento de implantação cyber com a prática operacional do Codex Security: prontidão, varredura controlada, revisão de achados, uma correção delimitada, fluxos via CLI e integração com pull requests. Os labs práticos exigem o repositório de treinamento indicado, acesso aprovado e etapas de revisão antes de ações relevantes.",
       es:"Profundice el conocimiento de implementación cyber con la práctica operativa de Codex Security: preparación, escaneo controlado, revisión de hallazgos, una corrección acotada, flujos por CLI e integración con pull requests. Los labs prácticos exigen el repositorio de entrenamiento indicado, acceso aprobado y etapas de revisión antes de acciones relevantes."}}
@@ -542,20 +574,23 @@ function vProvedores(){
   + `<h3 class="sec">${S({pt:"Ainda sem acesso às ferramentas?",es:"¿Aún sin acceso a las herramientas?",en:"No access to the tools yet?"})}</h3>`
   + `<div class="grid2">
       <div class="card"><span class="pill">ChatGPT</span><h4 style="margin-top:9px">${S({pt:"Pedir o ChatGPT",es:"Solicitar ChatGPT",en:"Request ChatGPT"})}</h4>
-        <p>${S({pt:"O catálogo tem um botão “Request ChatGPT”. O ChatGPT Solutions Practitioner exige ChatGPT.",es:"El catálogo tiene un botón “Request ChatGPT”. ChatGPT Solutions Practitioner requiere ChatGPT.",en:"The catalog has a “Request ChatGPT” button. ChatGPT Solutions Practitioner requires ChatGPT."})}</p>
-        ${btn(LINK.reqChatGPT, S({pt:"Pedir ChatGPT",es:"Solicitar ChatGPT",en:"Request ChatGPT"}))}</div>
+        <p>${S({pt:"A licença do ChatGPT Enterprise sai em 4 passos, começando pela AI Platform Interest List (veja <b>Pedir acesso</b>). O ChatGPT Solutions Practitioner exige ChatGPT.",
+               es:"La licencia de ChatGPT Enterprise sale en 4 pasos, empezando por la AI Platform Interest List (vea <b>Solicitar acceso</b>). ChatGPT Solutions Practitioner requiere ChatGPT.",
+               en:"A ChatGPT Enterprise license takes 4 steps, starting with the AI Platform Interest List (see <b>Request access</b>). ChatGPT Solutions Practitioner requires ChatGPT."})}</p>
+        <p style="font-size:13px;color:var(--mut)">${S({pt:"O botão “Request ChatGPT” do site da parceria abre <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>esta página do Software Catalog</a>.",
+               es:"El botón “Request ChatGPT” del sitio de la alianza abre <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>esta página del Software Catalog</a>.",
+               en:"The partnership site's “Request ChatGPT” button opens <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>this Software Catalog page</a>."})}</p>
+        <button class="wd" onclick="go('acesso')">${S({pt:"Ver os 4 passos",es:"Ver los 4 pasos",en:"See the 4 steps"})}${ICO.arrow}</button></div>
       <div class="card"><span class="pill">Codex</span><h4 style="margin-top:9px">${S({pt:"Pedir o Codex",es:"Solicitar Codex",en:"Request Codex"})}</h4>
-        <p>${S({pt:"O catálogo tem um botão “Request Codex”. Os passos do pedido entram em <b>Pedir acesso</b>.",es:"El catálogo tiene un botón “Request Codex”. Los pasos de la solicitud irán en <b>Solicitar acceso</b>.",en:"The catalog has a “Request Codex” button. The request steps will go in <b>Request access</b>."})}</p>
+        <p>${S({pt:"Pedido pelo link do botão “Request Codex” do site da parceria.",es:"Solicitud por el enlace del botón “Request Codex” del sitio de la alianza.",en:"Requested through the link behind the partnership site's “Request Codex” button."})}</p>
         ${btn(LINK.reqCodex, S({pt:"Pedir Codex",es:"Solicitar Codex",en:"Request Codex"}))}</div>
     </div>`
   + `<h3 class="sec">${S({pt:"Ainda falta nesta seção",es:"Aún falta en esta sección",en:"Still missing in this section"})}</h3>
      <div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
-       <li>The links behind the catalog's “Request ChatGPT” and “Request Codex” buttons.</li>
-       <li>The Workday URL for each of the 23 courses (shown as “Link to be added” in Find a course).</li>
        <li>Any official recommended starting route (the equivalent of the Anthropic guide's “Two minimum routes”), if one exists.</li>
        <li>What the OpenAI Badge is and where it shows up (e.g., Credly, Workday profile), and whether it is different from a certification.</li>
      </ul></div>`
-  + `<p class="note">${S({pt:"Fonte",es:"Fuente",en:"Source"})}: ${S({pt:"catálogo “All OpenAI training” do site Accenture × OpenAI (aba Learning), consultado em 15/dez/2026.",es:"catálogo “All OpenAI training” del sitio Accenture × OpenAI (pestaña Learning), consultado el 15/dic/2026.",en:"the “All OpenAI training” catalog on the Accenture × OpenAI site (Learning tab), reviewed Dec 15, 2026."})}</p>`;
+  + `<p class="note">${S({pt:"Fonte",es:"Fuente",en:"Source"})}: ${S({pt:"catálogo “All OpenAI training” do site Accenture × OpenAI (aba Learning), consultado em 15/dez/2026.",es:"catálogo “All OpenAI training” del sitio Accenture × OpenAI (pestaña Learning), consultado el 15/dic/2026.",en:"the “All OpenAI training” catalog on the Accenture × OpenAI site (Learning tab), reviewed Dec 15, 2026."})} <a href="${LINK.catalog}" target="_blank" rel="noopener">${S({pt:"Abrir o catálogo",es:"Abrir el catálogo",en:"Open the catalog"})} →</a></p>`;
 }
 
 /* ============================================================
@@ -647,9 +682,10 @@ const OUTLINES = {
     secs:[
       {h:{pt:"O que foi anunciado", es:"Qué se anunció", en:"What was announced"},
        need:["The official Accenture × OpenAI partnership announcement: link (Newsroom or internal) and date.",
-             "The name of any dedicated Accenture practice or business group for OpenAI, if one exists.",
+             "What Accenture's OpenAI Business Group is (scope, when it was formed). The pinned post names it but doesn't describe it.",
              "The 2–3 main commitments of the partnership you want highlighted (as stated in the announcement)."],
-       have:["The Accenture × OpenAI site's tagline: “Stronger together: platform and industry at scale”."]},
+       have:["The Accenture × OpenAI site's tagline: “Stronger together: platform and industry at scale”.",
+             "Accenture has an OpenAI Business Group; the OpenAI community on Viva Engage is led by CIO in partnership with it (pinned post)."]},
       {h:{pt:"O que muda para você", es:"Qué cambia para usted", en:"What changes for you"},
        need:["Whether OpenAI badges or credentials count for Accenture (e.g., toward a partner tier or target).",
              "Any free period, voucher or cost rule for OpenAI training or credentials.",
@@ -669,46 +705,31 @@ const OUTLINES = {
        need:["The first thing someone must do (e.g., which account to create on OpenAI Academy / PartnerU, and with which email)."]}
     ]},
   apoio:{
-    eb:{pt:"Passo 1", es:"Paso 1", en:"Step 1"},
+    eb:{pt:"Comunidade", es:"Comunidad", en:"Community"},
     ti:{pt:"Comunidade e apoio", es:"Comunidad y apoyo", en:"Community and support"},
     secs:[
       {h:{pt:"Brasil / LATAM", es:"Brasil / LATAM", en:"Brazil / LATAM"},
        need:["Any local OpenAI study group: name, schedule (day, time, time zone), calendar invite (.ics) and Teams channel link.",
              "Who to ask to join, if it is not open."]},
       {h:{pt:"Global", es:"Global", en:"Global"},
-       need:["The global OpenAI communities (Viva Engage or Teams): name, link and what each is for (e.g., license questions vs. learning)."]},
+       body:() => `<div class="grid2"><div class="card"><span class="pill">Viva Engage</span>
+         <h4 style="margin-top:9px">OpenAI</h4>
+         <p>${S({pt:"O ponto central de notícias e suporte sobre OpenAI e ChatGPT Enterprise. Os posts fixados trazem o acesso à licença e ao Codex e os principais recursos: guias e treinamentos.",
+                 es:"El punto central de noticias y soporte sobre OpenAI y ChatGPT Enterprise. Los posts fijados explican el acceso a la licencia y a Codex y los recursos clave: guías y formación.",
+                 en:"Your hub for OpenAI and ChatGPT Enterprise news and support. Pinned posts cover license and Codex access and key resources: guides and training."})}</p>
+         <p>${S({pt:"Especialistas da OpenAI acompanham a comunidade e respondem em até 24 horas. Ela é conduzida pelo CIO em parceria com o OpenAI Business Group da Accenture.",
+                 es:"Expertos de OpenAI siguen la comunidad y responden en un plazo de 24 horas. La lidera el CIO en alianza con el OpenAI Business Group de Accenture.",
+                 en:"OpenAI experts monitor it and answer questions within 24 hours. It's led by CIO in partnership with Accenture's OpenAI Business Group."})}</p>
+         ${btn(LINK.community, S({pt:"Entrar na comunidade",es:"Entrar a la comunidad",en:"Join the community"}))}</div></div>`,
+       need:["Any other global OpenAI communities (Viva Engage or Teams): name, link and purpose."]},
       {h:{pt:"Recursos Accenture", es:"Recursos Accenture", en:"Accenture resources"},
-       need:["Internal pages for OpenAI at Accenture: learning hub, onboarding guide on KX, internal FAQs, reusable assets or skills. Name + link + one line each.",
-             "The link to the Accenture × OpenAI site itself (the Learning page shown in the video)."]},
+       body:() => `<div class="grid2"><div class="card"><span class="pill">${S({pt:"Site da parceria",es:"Sitio de la alianza",en:"Partnership site"})}</span>
+         <h4 style="margin-top:9px">Accenture × OpenAI · ${S({pt:"Todos os cursos",es:"Todos los cursos",en:"All courses"})}</h4>
+         <p>${S({pt:"O catálogo “All OpenAI training”, com os 23 cursos do OpenAI Academy e do PartnerU.",es:"El catálogo “All OpenAI training”, con los 23 cursos de OpenAI Academy y PartnerU.",en:"The “All OpenAI training” catalog, with the 23 OpenAI Academy and PartnerU courses."})}</p>
+         ${btn(LINK.catalog, S({pt:"Abrir",es:"Abrir",en:"Open"}))}</div></div>`,
+       need:["Other internal pages for OpenAI at Accenture: learning hub, onboarding guide on KX, internal FAQs, reusable assets or skills. Name + link + one line each."]},
       {h:{pt:"Boas práticas de uso", es:"Buenas prácticas de uso", en:"Usage good practices"},
        need:["Optional: any Accenture guidance on sharing ChatGPT content (projects, GPTs, links) with colleagues or clients."]}
-    ]},
-  acesso:{
-    eb:{pt:"Passo 2", es:"Paso 2", en:"Step 2"},
-    ti:{pt:"Como pedir acesso ao ChatGPT e ao Codex", es:"Cómo solicitar acceso a ChatGPT y Codex", en:"How to request ChatGPT and Codex"},
-    secs:[
-      {h:{pt:"Pedir o ChatGPT", es:"Solicitar ChatGPT", en:"Request ChatGPT"},
-       need:["The link behind the catalog's “Request ChatGPT” button.",
-             "The steps after clicking it (form, approval email, catalog item…) and how long each takes.",
-             "Which ChatGPT plan/edition Accenture provides."],
-       have:["The catalog has a “Request ChatGPT” button.",
-             "ChatGPT Solutions Practitioner (PartnerU) requires ChatGPT."]},
-      {h:{pt:"Pedir o Codex", es:"Solicitar Codex", en:"Request Codex"},
-       need:["The link behind the “Request Codex” button and the steps after it.",
-             "Whether Codex comes with ChatGPT or is a separate request."],
-       have:["The catalog has a “Request Codex” button."]},
-      {h:{pt:"O que muda o seu caminho", es:"Qué cambia su camino", en:"What affects your path"},
-       need:["Approval rules: by career level, by WBS type (chargeable vs. internal/BD), sponsor approval, expected timelines.",
-             "What happens if the request is not approved, and who to contact."]},
-      {h:{pt:"Antes de pedir", es:"Antes de solicitar", en:"Before you request"},
-       need:["Who can request (country or workforce restrictions).",
-             "What to have ready (WBS, sponsor, Enterprise ID…).",
-             "Required trainings, policies and data-protection rules (e.g., client CDP)."]},
-      {h:{pt:"Custos e WBS", es:"Costos y WBS", en:"Costs and WBS"},
-       need:["License cost and how it is charged, and how to track spend (dashboard link, if any)."]},
-      {h:{pt:"Políticas, FAQs e suporte", es:"Políticas, FAQs y soporte", en:"Policies, FAQs and support"},
-       need:["Links to the AI usage policy, the OpenAI/ChatGPT FAQ and the tech-support page.",
-             "What to do if you lose access."]}
     ]},
   interno:{
     eb:{pt:"Accenture", es:"Accenture", en:"Accenture"},
@@ -717,10 +738,7 @@ const OUTLINES = {
       {h:{pt:"Cursos próprios da Accenture sobre OpenAI", es:"Cursos propios de Accenture sobre OpenAI", en:"Accenture's own OpenAI courses"},
        need:["Any OpenAI courses Accenture provides itself (e.g., Udacity / LearnVantage) beyond the 23 catalog courses: name, hours, one-line description, Workday link."]},
       {h:{pt:"Lançamento de horas no MyTE", es:"Imputación de horas en MyTE", en:"Charging hours in MyTE"},
-       need:["How to charge training hours for these courses (which WBS, how many hours allowed), or confirmation that each Workday page states it."]},
-      {h:{pt:"Links do Workday para o catálogo", es:"Enlaces de Workday del catálogo", en:"Workday links for the catalog"},
-       need:["The Workday URL for each of the 23 courses (the catalog cards link to wd103.myworkday.com/accenture/…). A list of “course name → URL” is enough."],
-       have:["The catalog cards open Workday learning items (seen in the browser status bar in the video)."]}
+       need:["How to charge training hours for these courses and the 23 catalog courses (which WBS, how many hours allowed), or confirmation that each Workday page states it."]}
     ]},
   perfis:{
     eb:{pt:"Trilhas", es:"Rutas", en:"Tracks"},
@@ -733,7 +751,8 @@ const OUTLINES = {
        need:["Confirmation that grouping the 23 catalog courses by product (ChatGPT, Codex, API, Cyber) is useful; I can build it from the course descriptions."],
        have:["The 23 courses, their providers, durations and descriptions (see Find a course)."]},
       {h:{pt:"Webinars", es:"Webinars", en:"Webinars"},
-       need:["Other OpenAI webinars beyond the one in the catalog (Get Started with Codex, Dec 16, 2026): title, date and time, link."]}
+       need:["Other OpenAI webinars beyond the one in the catalog (Get Started with Codex, Dec 16, 2026): title, date and time, link."],
+       have:["Per the pinned post, OpenAI hosts regular live trainings, with the calendar on the partnership site's Learn page."]}
     ]},
   certs:{
     eb:{pt:"Credenciais", es:"Credenciales", en:"Credentials"},
@@ -769,14 +788,117 @@ const OUTLINES = {
        need:["Nothing extra: I will assemble it from the other sections once they are filled in."]}
     ]}
 };
+/* ============================================================
+   VIEW — PEDIR ACESSO (ChatGPT Enterprise + Codex)
+   Fonte: post fixado "How to Get or Restore Your ChatGPT Enterprise License", comunidade OpenAI (Viva Engage),
+   recebido em 16/dez/2026 (openai.docx). Nada além do post, exceto os links Request ChatGPT/Codex do site da parceria.
+   ============================================================ */
+function vAcesso(){
+  const ext = (u, txt) => `<a href="${u}" target="_blank" rel="noopener">${txt}</a>`;
+  const WHO = {
+    act: {pt:"Ação sua", es:"Acción suya", en:"You act"},
+    mail:{pt:"Confira seu e-mail", es:"Revise su correo", en:"Check your inbox"},
+    done:{pt:"Pronto", es:"Listo", en:"Done"}
+  };
+  const steps = [
+    {k:"act", t:{pt:"Envie seu pedido", es:"Envíe su solicitud", en:"Submit your request"},
+     b:`<p>${S({pt:"Acesse a "+ext(LINK.interestList,"AI Platform Interest List")+" e envie seu pedido informando uma WBS válida.",
+                es:"Vaya a la "+ext(LINK.interestList,"AI Platform Interest List")+" y envíe su solicitud indicando una WBS válida.",
+                en:"Go to the "+ext(LINK.interestList,"AI Platform Interest List")+" and submit your request, providing a valid WBS."})}</p>
+        <ul>
+          <li>${S({pt:"<b>WBS cobrável de cliente?</b> Seu pedido pode ser aprovado automaticamente. Use o "+ext(LINK.wbsLookup,"WBS Lookup no ICM")+" para confirmar se a WBS aparece como \"EXTERNAL CHARGEABLE SERVICES\" na categoria \"Description\".",
+                   es:"<b>¿WBS facturable a cliente?</b> Su solicitud puede aprobarse automáticamente. Use el "+ext(LINK.wbsLookup,"WBS Lookup en ICM")+" para confirmar si la WBS figura como \"EXTERNAL CHARGEABLE SERVICES\" en la categoría \"Description\".",
+                   en:"<b>Client-chargeable WBS?</b> Your request can be automatically approved. Use the "+ext(LINK.wbsLookup,"WBS Lookup in ICM")+" to confirm whether your WBS is classified as \"EXTERNAL CHARGEABLE SERVICES\" under the \"Description\" category."})}</li>
+          <li>${S({pt:"<b>WBS interna?</b> O pedido vai para revisão da sua organização. O prazo de aprovação pode variar.",
+                   es:"<b>¿WBS interna?</b> La solicitud pasa a revisión de su organización. El plazo de aprobación puede variar.",
+                   en:"<b>Internal WBS?</b> Your request is routed to your organization for review. Approval timelines may vary."})}</li>
+        </ul>${btn(LINK.interestList, "AI Platform Interest List")}`},
+    {k:"mail", t:{pt:"Chega o e-mail com os próximos passos", es:"Llega el correo con los próximos pasos", en:"An email with next steps arrives"},
+     b:`<p>${S({pt:"Se o pedido for aprovado, você recebe um e-mail com as instruções para pedir a licença do ChatGPT Enterprise no Software Catalog. Só procure esse e-mail depois de ter enviado o pedido do passo 1.",
+                es:"Si la solicitud se aprueba, recibe un correo con las instrucciones para pedir la licencia de ChatGPT Enterprise en el Software Catalog. Busque ese correo solo después de haber enviado la solicitud del paso 1.",
+                en:"If approved, you'll receive an email with instructions to raise your ChatGPT Enterprise license request in the Software Catalog. Make sure you've submitted the step 1 request before looking for this email."})}</p>
+        <div class="warn"><b>${S({pt:"Nenhuma licença é emitida antes do passo 3.",es:"No se emite ninguna licencia antes del paso 3.",en:"No license is issued until you complete step 3."})}</b> ${S({pt:"Não pare aqui.",es:"No se detenga aquí.",en:"Don't stop here."})}</div>`},
+    {k:"act", t:{pt:"Faça o pedido no Software Catalog", es:"Haga la solicitud en el Software Catalog", en:"Raise the catalog request"},
+     b:`<p>${S({pt:"Siga as instruções do e-mail de aprovação para enviar um pedido separado da licença do ChatGPT Enterprise no Software Catalog, incluindo os treinamentos exigidos, se houver.",
+                es:"Siga las instrucciones del correo de aprobación para enviar una solicitud separada de la licencia de ChatGPT Enterprise en el Software Catalog, incluidas las formaciones exigidas, si las hay.",
+                en:"Follow the instructions in your approval email to submit a separate ChatGPT Enterprise license request in the Software Catalog, including any applicable training requirements."})}</p>
+        <ul><li>${S({pt:"Entre L8 e L13, inclua também um sponsor.",es:"Entre L8 y L13, incluya también un sponsor.",en:"If you're between L8 and L13, you'll also need to include a sponsor."})}</li></ul>
+        <div class="info"><b>${S({pt:"Dica:",es:"Consejo:",en:"Helpful hint:"})}</b> ${S({pt:"avise o sponsor indicado para que ele fique atento ao e-mail e não atrase o processo.",es:"avise al sponsor indicado para que esté atento al correo y no retrase el proceso.",en:"notify your listed sponsor so they can be on the lookout for an email and not delay the process."})}</div>
+        ${btn(LINK.swCatalog, "Software Catalog")}`},
+    {k:"done", t:{pt:"Licença concedida", es:"Licencia otorgada", en:"License granted"},
+     b:`<p>${S({pt:"Depois que a licença do ChatGPT Enterprise for aprovada e provisionada, é só entrar no ChatGPT com suas credenciais Accenture.",
+                es:"Una vez aprobada y aprovisionada la licencia de ChatGPT Enterprise, basta con iniciar sesión en ChatGPT con sus credenciales de Accenture.",
+                en:"Once your ChatGPT Enterprise license has been approved and provisioned, simply sign in to ChatGPT using your Accenture credentials."})}</p>${btn(LINK.chatgpt, "chatgpt.com")}`}
+  ];
+  return head(
+    S({pt:"Acesso", es:"Acceso", en:"Access"}),
+    S({pt:"Como obter ou restaurar sua licença do ChatGPT Enterprise", es:"Cómo obtener o restaurar su licencia de ChatGPT Enterprise", en:"How to get or restore your ChatGPT Enterprise license"}),
+    S({pt:"São 4 passos, e 2 deles exigem ação sua.", es:"Son 4 pasos, y 2 de ellos requieren acción suya.", en:"It's a 4-step process, and two of those steps require action from you."}))
+  + `<h3 class="sec">${S({pt:"Os 4 passos",es:"Los 4 pasos",en:"The 4 steps"})}</h3>`
+  + `<div class="steps">${steps.map((s,i)=>`<div class="step"><div class="idx ${s.k==="act"?"act":s.k==="done"?"done":""}">${i+1}</div>
+      <div class="body"><div class="top"><h4>${S(s.t)}</h4><span class="who ${s.k==="act"?"act":""}">${S(WHO[s.k])}</span></div>${s.b}</div></div>`).join("")}</div>`
+  + `<h3 class="sec">${S({pt:"O que muda o seu caminho",es:"Qué cambia su camino",en:"What affects your path"})}</h3>`
+  + `<div class="grid2">
+      <div class="card"><h4>${S({pt:"Por nível de carreira",es:"Por nivel de carrera",en:"By career level"})}</h4><ul>
+        <li>${S({pt:"<b>Acima de L8:</b> não precisa de sponsor.",es:"<b>Por encima de L8:</b> no necesita sponsor.",en:"<b>Above L8:</b> no sponsor is required."})}</li>
+        <li>${S({pt:"<b>L8 a L13:</b> inclua um sponsor no pedido do Software Catalog.",es:"<b>L8 a L13:</b> incluya un sponsor en la solicitud del Software Catalog.",en:"<b>L8–L13:</b> include a sponsor with your Software Catalog request."})}</li></ul></div>
+      <div class="card"><h4>${S({pt:"Por tipo de WBS",es:"Por tipo de WBS",en:"By WBS type"})}</h4><ul>
+        <li>${S({pt:"<b>Cobrável de cliente:</b> o pedido inicial pode ser aprovado automaticamente.",es:"<b>Facturable a cliente:</b> la solicitud inicial puede aprobarse automáticamente.",en:"<b>Client-chargeable:</b> your initial access request can be automatically approved."})}</li>
+        <li>${S({pt:"<b>Interna:</b> precisa de revisão da sua organização, e o prazo pode variar.",es:"<b>Interna:</b> requiere revisión de su organización, y el plazo puede variar.",en:"<b>Internal:</b> requires review by your organization, and approval timing may vary."})}</li></ul></div>
+    </div>`
+  + `<h3 class="sec">${S({pt:"Acompanhe o status do pedido",es:"Siga el estado de la solicitud",en:"Check your request status"})}</h3>`
+  + `<div class="card"><p style="margin-top:0">${S({pt:"Se você está esperando a aprovação, confira o status e veja o que cada um significa:",es:"Si está esperando la aprobación, revise el estado y vea qué significa cada uno:",en:"If you've been waiting for approval, check your status and see what it means:"})}</p>
+      <ul class="status">
+        <li><b>Under Review</b><span>${S({pt:"Aguardando a decisão da sua organização. Nenhuma ação é necessária.",es:"Esperando la decisión de su organización. No se requiere ninguna acción.",en:"Awaiting your organization's decision. No action is needed."})}</span></li>
+        <li><b>Approved</b><span>${S({pt:"Procure no seu e-mail as instruções para pedir a licença pelo Software Catalog (passo 3).",es:"Busque en su correo las instrucciones para pedir la licencia por el Software Catalog (paso 3).",en:"Check your email for instructions to request the license through the Software Catalog (step 3)."})}</span></li>
+        <li><b>Not Approved</b><span>${S({pt:"Seu pedido não foi aprovado neste momento.",es:"Su solicitud no fue aprobada por ahora.",en:"Your request was not approved at this time."})}</span></li>
+      </ul>
+      <p>${S({pt:"Para fazer um follow-up, selecione <b>View employee details</b> no canto inferior esquerdo da tela de status e confirme o seu alinhamento organizacional no Workday.",
+             es:"Para hacer seguimiento, seleccione <b>View employee details</b> en la esquina inferior izquierda de la vista de estado y confirme su alineación organizacional en Workday.",
+             en:"If you need to follow up, select <b>View employee details</b> at the bottom-left of the status view to confirm your Workday organizational alignment."})}</p>
+      ${btn(LINK.reqStatus, S({pt:"Ver o status",es:"Ver el estado",en:"Check status"}))}</div>`
+  + `<h3 class="sec">${S({pt:"Pedido não aprovado ou precisa de follow-up",es:"Solicitud no aprobada o necesita seguimiento",en:"Not approved, or need to follow up"})}</h3>`
+  + `<div class="card"><p style="margin-top:0">${S({pt:"Escreva para a caixa de e-mail alinhada à sua organização:",es:"Escriba al buzón alineado con su organización:",en:"Contact the mailbox aligned with your organization:"})}</p>
+      <ul class="mails">
+        <li><b>Industry and Process</b><a href="mailto:AI_Tools_Ind_Process@accenture.com">AI_Tools_Ind_Process@accenture.com</a></li>
+        <li><b>AI and Data</b><a href="mailto:AI_Tools_AIandData@accenture.com">AI_Tools_AIandData@accenture.com</a></li>
+        <li><b>Technology</b><a href="mailto:AI_Tools_Request_Technology@accenture.com">AI_Tools_Request_Technology@accenture.com</a></li>
+      </ul></div>`
+  + `<h3 class="sec">${S({pt:"Pedir o Codex",es:"Solicitar Codex",en:"Request Codex"})}</h3>`
+  + `<div class="card"><span class="pill">Codex</span>
+      <p>${S({pt:"Pedido feito pelo link do botão “Request Codex” do site da parceria.",es:"Solicitud por el enlace del botón “Request Codex” del sitio de la alianza.",en:"Requested through the link behind the partnership site's “Request Codex” button."})}</p>
+      ${btn(LINK.reqCodex, S({pt:"Pedir Codex",es:"Solicitar Codex",en:"Request Codex"}))}</div>`
+  + `<div style="height:12px"></div><div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
+      <li>The Codex access steps (the community description says its pinned posts cover “license/Codex access”): what happens after go.accenture.com/codexrequest, approvals, and whether a ChatGPT Enterprise license is needed first.</li></ul></div>`
+  + `<h3 class="sec">${S({pt:"Suporte e diretrizes",es:"Soporte y directrices",en:"Support and guidelines"})}</h3>`
+  + `<div class="grid3">
+      <div class="card"><span class="pill">Viva Engage</span><h4 style="margin-top:12px">${S({pt:"Pergunte na comunidade",es:"Pregunte en la comunidad",en:"Ask the community"})}</h4>
+        <p>${S({pt:"Especialistas da OpenAI acompanham a comunidade e respondem em até 24 horas.",es:"Expertos de OpenAI siguen la comunidad y responden en un plazo de 24 horas.",en:"OpenAI experts monitor the community and answer questions within 24 hours."})}</p>
+        ${btn(LINK.community, S({pt:"Abrir a comunidade",es:"Abrir la comunidad",en:"Open the community"}))}</div>
+      <div class="card"><span class="pill">${S({pt:"Suporte técnico",es:"Soporte técnico",en:"Tech support"})}</span><h4 style="margin-top:12px">${S({pt:"Abra um incidente",es:"Abra un incidente",en:"Log an incident"})}</h4>
+        <p>${S({pt:"Para mais ajuda, abra um incidente e selecione <b>ChatGPT Enterprise</b> em <b>Application</b>.",es:"Para más ayuda, abra un incidente y seleccione <b>ChatGPT Enterprise</b> en <b>Application</b>.",en:"For further assistance, log an incident and select <b>ChatGPT Enterprise</b> under <b>Application</b>."})}</p>
+        ${btn(LINK.incident, S({pt:"Abrir incidente",es:"Abrir incidente",en:"Log an incident"}))}</div>
+      <div class="card"><span class="pill">${S({pt:"Política",es:"Política",en:"Policy"})}</span><h4 style="margin-top:12px">Secure AI Use Guidelines</h4>
+        <p>${S({pt:"As diretrizes da Accenture para o uso seguro de ferramentas de IA.",es:"Las directrices de Accenture para el uso seguro de herramientas de IA.",en:"Accenture's guidelines for the secure use of AI tools."})}</p>
+        ${btn(LINK.secureAi, S({pt:"Ler as diretrizes",es:"Leer las directrices",en:"Review the guidelines"}))}</div>
+    </div>`
+  + `<h3 class="sec">${S({pt:"Ainda falta nesta seção",es:"Aún falta en esta sección",en:"Still missing in this section"})}</h3>
+     <div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
+       <li>Who can request (country or workforce restrictions), if any.</li>
+       <li>Which training requirements apply in step 3 (the post says “any applicable training requirements” without listing them).</li>
+       <li>License cost, how it is charged to the WBS, and how to track spend, if this applies to ChatGPT Enterprise.</li>
+     </ul></div>`
+  + `<p class="note">${S({pt:"Fonte",es:"Fuente",en:"Source"})}: ${S({pt:"post fixado “How to Get or Restore Your ChatGPT Enterprise License” na comunidade OpenAI do Viva Engage, recebido em 16/dez/2026.",es:"post fijado “How to Get or Restore Your ChatGPT Enterprise License” en la comunidad OpenAI de Viva Engage, recibido el 16/dic/2026.",en:"the pinned post “How to Get or Restore Your ChatGPT Enterprise License” in the OpenAI community on Viva Engage, received Dec 16, 2026."})} ${ext(LINK.community, S({pt:"Abrir a comunidade",es:"Abrir la comunidad",en:"Open the community"}))}</p>`;
+}
+
 function vOutline(id){
   const o = OUTLINES[id];
   return head(S(o.eb), S(o.ti), "")
-  + `<div class="draftbar"><span><b>${S({pt:"Rascunho.",es:"Borrador.",en:"Draft outline."})}</b> ${S({
-      pt:"Esta seção ainda não tem conteúdo. Cada caixa abaixo lista as informações necessárias para escrevê-la.",
-      es:"Esta sección aún no tiene contenido. Cada caja de abajo lista la información necesaria para escribirla.",
-      en:"This section has no content yet. Each box below lists the information needed to write it."})}</span></div>`
-  + o.secs.map(s=>`<h3 class="sec">${S(s.h)}</h3><div class="todo">
+  + `<div class="draftbar"><span><b>${S({pt:"Rascunho.",es:"Borrador.",en:"Draft."})}</b> ${S({
+      pt:"Esta seção ainda está incompleta. As caixas tracejadas listam as informações que faltam para escrevê-la.",
+      es:"Esta sección aún está incompleta. Las cajas punteadas listan la información que falta para escribirla.",
+      en:"This section is still incomplete. The dashed boxes list the information still needed to write it."})}</span></div>`
+  + o.secs.map(s=>`<h3 class="sec">${S(s.h)}</h3>${s.body?s.body()+'<div style="height:12px"></div>':""}<div class="todo">
       <span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>${s.need.map(x=>`<li>${x}</li>`).join("")}</ul>
       ${s.have?`<span class="k have">${S({pt:"Já confirmado (catálogo)",es:"Ya confirmado (catálogo)",en:"Already confirmed (catalog)"})}</span><ul>${s.have.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
       ${s.why?`<div class="why">${s.why}</div>`:""}</div>`).join("");
@@ -787,6 +909,7 @@ function vOutline(id){
    ============================================================ */
 const RENDER = {provedores:vProvedores, catalogo:vCatalogo};
 Object.keys(OUTLINES).forEach(id => { RENDER[id] = () => vOutline(id); });
+RENDER.acesso = vAcesso;
 
 function renderNav(){
   document.getElementById("brandH").textContent = t(UI.brandH);
