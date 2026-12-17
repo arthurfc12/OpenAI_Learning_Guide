@@ -1,0 +1,38 @@
+/*
+ * Graphik — the ADS brand typeface (approved by Accenture legal and brand).
+ *
+ * Adapted from the ADS Hub's temp/static/storybook/assets/styles/fonts.css:
+ *   - paths are relative to this file, so it works from any folder and from file://
+ *     (the Hub's version uses absolute /assets/... paths that only work on its server)
+ *   - only the three weights ADS uses: 300 Light, 400 Regular, 600 Semibold
+ *     (no 700 — see core/foundation/SKILL.md, Type scale)
+ *   - woff2 only; every current browser supports it
+ *
+ * Usage: keep this file and the three .woff2 files together, then
+ *   <link rel="stylesheet" href="fonts/graphik.css" />
+ * The ADS tokens already ask for 'Graphik' (--font-brand), so nothing else changes.
+ */
+
+@font-face {
+  font-family: 'Graphik';
+  src: url('Graphik-Light-Web.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap; /* show Arial until Graphik loads, never invisible text */
+}
+
+@font-face {
+  font-family: 'Graphik';
+  src: url('Graphik-Regular-Web.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Graphik';
+  src: url('Graphik-Semibold-Web.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

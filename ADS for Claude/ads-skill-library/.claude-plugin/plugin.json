@@ -1,0 +1,12 @@
+{
+  "name": "ads",
+  "displayName": "Accenture Design System (ADS)",
+  "version": "3.3.4",
+  "description": "ADS skill library — brand, tokens, icons, accessibility, one skill per component, and QA checkers for building ADS-compliant UI.",
+  "author": {
+    "name": "UX Studio — Accenture"
+  },
+  "repository": "https://dev.azure.com/mcxcanvasux01/canvas-ux-projects/_git/ads-skill-library",
+  "keywords": ["accenture", "design-system", "ads", "ui", "prototyping", "accessibility"],
+  "skills": ["./core/", "./components/", "./qa/"]
+}
