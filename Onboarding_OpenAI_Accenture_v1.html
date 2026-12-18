@@ -193,7 +193,7 @@
   .reset{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;margin-top:12px}
   .reset:hover{color:var(--pur-d)}
   /* ---------- COURSES ---------- */
-  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .courses{margin-top:4px}
   .course{background:var(--panel);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow var(--duration-moderate) var(--easing-standard)}
   .course:hover{box-shadow:var(--shadow-h)}
   .course h4{font-size:18px;font-weight:600;letter-spacing:-.03em;line-height:1.28}
@@ -217,7 +217,60 @@
   .pagenav button{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:var(--radius-square);min-height:40px;padding:0 18px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:background var(--duration-fast) var(--easing-standard),color var(--duration-fast) var(--easing-standard)}
   .pagenav button:hover:not(:disabled){background:var(--hover);border-color:var(--hover)}
   .pagenav button:disabled{color:var(--mut2);opacity:.5;cursor:default}
-  @media(max-width:1100px){.courses{grid-template-columns:1fr 1fr}}
+  /* ---------- CODEX HERO (Request access) ---------- */
+  .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--ink);color:var(--color-white);border-radius:var(--r);padding:32px 36px;margin-top:28px}
+  .hero .pill{background:var(--pur);color:var(--color-white)}
+  .hero h3{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:14px}
+  .hero p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.8);margin-top:8px;max-width:620px}
+  .hero .wave{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;background:rgba(255,255,255,.08);border-radius:var(--r);font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);max-width:620px}
+  .hero .wave b{color:var(--color-white)}
+  .hero .bars{display:flex;gap:3px;align-items:flex-end;height:18px;flex:none;margin-top:2px}
+  .hero .bars i{display:block;width:5px;background:var(--pur-l)}
+  .hero .bars i:nth-child(1){height:6px}.hero .bars i:nth-child(2){height:12px}.hero .bars i:nth-child(3){height:18px;opacity:.45}
+  .wd.inv{background:var(--color-white);color:var(--ink);min-height:48px;padding:0 22px;font-weight:600;margin-top:0}
+  .wd.inv:hover{background:var(--pur-l);color:var(--ink)}
+  /* ---------- LEARNING PATHS ---------- */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .path{background:var(--panel2);border-radius:var(--r);padding:26px 28px}
+  .path.first{background:var(--pur-bg)}
+  .path .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .path .pnum{font-size:14px;font-weight:600;color:var(--pur-d)}
+  .path h4{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.25;margin-top:2px}
+  .path .tot{font-size:14px;color:var(--mut);white-space:nowrap;padding-top:2px}
+  .path .who{font-size:14px;line-height:1.55;color:var(--ink2);margin-top:6px}
+  .path ol{list-style:none;margin-top:14px}
+  .path li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+  .path li .n{width:28px;height:28px;background:var(--color-white);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-square)}
+  .path li a{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:var(--ink);text-decoration:none}
+  .path li a:hover{color:var(--pur-d)}
+  .path li a .ico{width:14px;height:14px;color:var(--mut2)}
+  .path li .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:14px;color:var(--mut)}
+  .path li .pill{padding:2px 8px}
+  .path .pill.aca,.path .pill.pu{background:var(--color-white)}
+  .path .px{font-size:14px;line-height:1.55;color:var(--mut);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .step .body .req li{border-top-color:var(--line)}
+  /* ---------- FIND A COURSE: one-line filters + expandable rows ---------- */
+  .fline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;padding:12px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .fline select{min-height:36px;padding:0 32px 0 12px;font-size:14px;color:var(--ink);background:var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%230D0D0D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:var(--radius-square);appearance:none;-webkit-appearance:none;cursor:pointer}
+  .fline select:hover{border-color:var(--global-border-color-300)}
+  .fline .reset{margin-top:0;padding:6px 4px}
+  .fline .count{margin-left:auto;font-size:14px;color:var(--mut)}
+  .cgrp{display:flex;align-items:center;gap:10px;margin:24px 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+  .cgrp:first-child{margin-top:12px}
+  details.course{display:block;background:var(--panel2);border-radius:var(--r);margin-top:8px;padding:0;box-shadow:none}
+  details.course summary{list-style:none;display:grid;grid-template-columns:1fr auto 16px;gap:16px;align-items:center;padding:14px 20px;cursor:pointer;border-radius:var(--r);transition:background var(--duration-fast) var(--easing-standard)}
+  details.course summary::-webkit-details-marker{display:none}
+  details.course summary:hover{background:var(--hover)}
+  details.course summary:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--pur)}
+  details.course .nm{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+  details.course .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  details.course .tags .pill{padding:2px 8px}
+  details.course .dur{margin-top:0;white-space:nowrap}
+  details.course summary > .ico{color:var(--mut2);transition:transform var(--duration-fast) var(--easing-standard)}
+  details.course[open] summary > .ico{transform:rotate(180deg)}
+  details.course .cb{padding:0 20px 20px;max-width:820px}
+  details.course .cb p{margin-top:0}
+  details.course .web{max-width:420px}
   @media(max-width:940px){
     .shell{grid-template-columns:1fr}
     .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line2)}
@@ -226,7 +279,7 @@
     .view{padding:32px 20px 64px}
     h2.title{font-size:34px}
     .grid3,.areas{grid-template-columns:1fr 1fr}
-    .grid2,.sched{grid-template-columns:1fr}
+    .grid2,.sched,.paths,.hero{grid-template-columns:1fr}
     .sched{gap:10px}
     .filters{grid-template-columns:1fr}
   }
@@ -236,7 +289,7 @@
     .lede{font-size:15.5px}
   }
   @media print{
-    .side,.pagenav,.finder,.reset{display:none}
+    .side,.pagenav,.fline,.reset{display:none}
     body{background:var(--color-white)}
     .shell{grid-template-columns:1fr}
     .view{padding:0;max-width:none}
@@ -273,7 +326,7 @@
    ESTADO
    ============================================================ */
 let LANG = "en";
-let VIEW = "provedores";
+let VIEW = "contexto";
 const t = o => (o && (o[LANG] || o.en)) || "";
 const S = o => t(o);
 const TZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "UTC";
@@ -296,7 +349,10 @@ const LINK = {
   incident:     "https://support.accenture.com/support_portal?id=it_services_order&articleNumber=KB0094336&sys_id=cafd77e3dbab3780b3535eea4b96198d",
   secureAi:     "https://in.accenture.com/protectingaccenture/artificial-intelligence/secure-use-of-ai-tools/",
   catalog:    "https://accenture-openai-partnership.accentureanalytics.com/learn/all-courses/",   // site Accenture × OpenAI → Learn → All courses
-  community:  "https://engage.cloud.microsoft/main/org/accenture.com/groups/eyJfdHlwZSI6Ikdyb3VwIiwiaWQiOiIxODk2NzMxMDMzNjAifQ/all"   // comunidade/fórum OpenAI no Viva Engage
+  community:  "https://engage.cloud.microsoft/main/org/accenture.com/groups/eyJfdHlwZSI6Ikdyb3VwIiwiaWQiOiIxODk2NzMxMDMzNjAifQ",   // comunidade OpenAI no Viva Engage: o ÚNICO link de comunidade e suporte
+  // anúncio da parceria, 1/dez/2025 (seção "Por que agora")
+  newsroom:   "https://newsroom.accenture.com/news/2025/openai-and-accenture-accelerate-enterprise-reinvention-with-advanced-ai",
+  openaiNews: "https://openai.com/index/accenture-partnership/"
 };
 
 /* ============================================================
@@ -304,14 +360,13 @@ const LINK = {
    ============================================================ */
 // mesma ordem do guia Anthropic v10. draft = esqueleto (ver OUTLINES), ainda sem conteúdo
 const NAV = [
-  {id:"contexto",   draft:true, n:{pt:"Por que agora",             es:"Por qué ahora",              en:"Why now"}},
+  {id:"contexto",               n:{pt:"Por que agora",             es:"Por qué ahora",              en:"Why now"}},
   {id:"caminho",    draft:true, n:{pt:"O caminho",                 es:"El camino",                  en:"The path"}},
-  {id:"apoio",      draft:true, n:{pt:"Comunidade e apoio",        es:"Comunidad y apoyo",          en:"Community and support"}},
+  {id:"apoio",                  n:{pt:"Comunidade e apoio",        es:"Comunidad y apoyo",          en:"Community and support"}},
   {id:"acesso",                n:{pt:"Pedir acesso",              es:"Solicitar acceso",           en:"Request access"}},
-  {id:"provedores",             n:{pt:"Provedores de aprendizado", es:"Proveedores de aprendizaje", en:"Learning providers"}},
+  {id:"trilhas",                n:{pt:"Trilhas de aprendizado",    es:"Rutas de aprendizaje",       en:"Learning paths"}},
   {id:"catalogo",               n:{pt:"Encontrar um curso",        es:"Encontrar un curso",         en:"Find a course"}},
   {id:"interno",    draft:true, n:{pt:"Cursos Accenture",          es:"Cursos Accenture",           en:"Accenture courses"}},
-  {id:"perfis",     draft:true, n:{pt:"Trilhas por perfil",        es:"Rutas por perfil",           en:"Tracks by role"}},
   {id:"certs",      draft:true, n:{pt:"Certificações",             es:"Certificaciones",            en:"Certifications"}},
   {id:"preparar",   draft:true, n:{pt:"Como se preparar",          es:"Cómo prepararse",            en:"How to prepare"}}
 ];
@@ -333,8 +388,8 @@ const UI = {
    Áreas por curso: atribuição deste guia (o catálogo filtra por área, mas não mostra a área no card).
    ============================================================ */
 const PROV = {
-  aca:{name:"OpenAI Academy", cls:"aca"},
-  pu: {name:"PartnerU",       cls:"pu"}
+  pu: {name:"PartnerU",       cls:"pu"},    // PartnerU primeiro: os programas de practitioner são a prioridade
+  aca:{name:"OpenAI Academy", cls:"aca"}
 };
 const AREAS = {
   found:{pt:"Fundamentos de IA e uso diário", es:"Fundamentos de IA y uso diario", en:"AI foundations & everyday use"},
@@ -468,6 +523,7 @@ const ICO = {   // OpenAI-style line icons (16px, 1.5 stroke, round caps)
   ext:  `<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>`,
   dl:   `<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>`,
   clock:`<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>`,
+  chev: `<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`,
   x:    `<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>`
 };
 const provPill = p => `<span class="pill ${PROV[p].cls}">${PROV[p].name}</span>`;
@@ -535,77 +591,108 @@ function webinarBlock(c){
 }
 
 /* ============================================================
-   VIEW 1 — PROVEDORES
+   VIEW — TRILHAS DE APRENDIZADO (substitui "Provedores" e "Trilhas por perfil")
+   As trilhas são sugestão deste guia, montadas a partir das descrições do catálogo (15/dez/2026).
+   PartnerU vem primeiro onde se aplica (pedido do time, 18/dez/2026).
    ============================================================ */
-function vProvedores(){
-  const nA = countBy(c=>c.p==="aca"), nP = countBy(c=>c.p==="pu");
+const PATHS = [
+  {id:"start", first:true,
+   t:{pt:"Comece aqui: fundamentos", es:"Empiece aquí: fundamentos", en:"Start here: foundations"},
+   w:{pt:"Para todo mundo, antes de qualquer outra trilha.", es:"Para todos, antes de cualquier otra ruta.", en:"For everyone, before any other path."},
+   c:["puFound","aiFound","appliedFound","agentsWf"]},
+  {id:"sales",
+   t:{pt:"Vendas e desenho de soluções", es:"Ventas y diseño de soluciones", en:"Sales and solutioning"},
+   w:{pt:"Consultores e líderes de conta ou de solução que qualificam oportunidades OpenAI com clientes.", es:"Consultores y líderes de cuenta o de solución que califican oportunidades OpenAI con clientes.", en:"Consultants and account or solution leads who qualify OpenAI opportunities with clients."},
+   c:["puConsult","puChatSol","puCodexSol","scope"]},
+  {id:"tech",
+   t:{pt:"Arquitetos e engenheiros de IA", es:"Arquitectos e ingenieros de IA", en:"Architects and AI engineers"},
+   w:{pt:"Quem desenha e constrói aplicações de IA com a API da OpenAI.", es:"Quienes diseñan y construyen aplicaciones de IA con la API de OpenAI.", en:"People who design and build AI applications on the OpenAI API."},
+   c:["puTech","puApiDep","agentic","rag","evals","optimize"]},
+  {id:"codex",
+   t:{pt:"Engenheiros de software: Codex", es:"Ingenieros de software: Codex", en:"Software engineers: Codex"},
+   w:{pt:"Desenvolvedores que vão usar o Codex ou levá-lo a times de engenharia.", es:"Desarrolladores que usarán Codex o lo llevarán a equipos de ingeniería.", en:"Developers who will use Codex or roll it out to engineering teams."},
+   x:{pt:"Você aproveita mais com acesso ao Codex, que está sendo liberado em ondas (veja Pedir acesso).", es:"Le sacará más provecho con acceso a Codex, que se libera por olas (vea Solicitar acceso).", en:"You'll get more out of it with Codex access, which is being released in waves (see Request access)."},
+   c:["codexStart","puCodexDep","codexExt","codexScale"]},
+  {id:"deploy",
+   t:{pt:"Implantação e adoção", es:"Implementación y adopción", en:"Deployment and adoption"},
+   w:{pt:"Quem lidera um rollout de ChatGPT ou uma iniciativa de IA.", es:"Quienes lideran un rollout de ChatGPT o una iniciativa de IA.", en:"People leading a ChatGPT rollout or an AI initiative."},
+   c:["puChatDep","leader"]},
+  {id:"cyber",
+   t:{pt:"Cibersegurança", es:"Ciberseguridad", en:"Cybersecurity"},
+   w:{pt:"Profissionais de segurança em projetos de segurança defensiva.", es:"Profesionales de seguridad en proyectos de seguridad defensiva.", en:"Security practitioners on defensive security engagements."},
+   c:["puCyberSol","puCyberDep","puCyberAdv"]}
+];
+const byId = id => COURSES.find(c=>c.id===id);
+const fmtTot = m => "~" + Math.round(m/60) + (LANG==="en" ? " hrs" : " h");
+function pathCard(p, i){
+  const cs = p.c.map(byId), tot = cs.reduce((s,c)=>s+c.m, 0);
+  return `<div class="path${p.first?" first":""}">
+    <div class="ph"><div><span class="pnum">${S({pt:"Trilha",es:"Ruta",en:"Path"})} ${i+1}</span><h4>${S(p.t)}</h4></div>
+      <span class="tot num">${cs.length} ${S({pt:"cursos",es:"cursos",en:"courses"})} · ${fmtTot(tot)}</span></div>
+    <p class="who">${S(p.w)}</p>
+    <ol>${cs.map((c,k)=>`<li><span class="n">${k+1}</span>
+      <div><a href="${c.u}" target="_blank" rel="noopener">${c.n}${ICO.ext}</a>
+        <div class="meta">${provPill(c.p)}<span class="num">${fmtDur(c.m, c.ap)}</span>${c.r?`<span class="pill rd nc">${S(REQ[c.r])}</span>`:""}</div></div></li>`).join("")}</ol>
+    ${p.x?`<p class="px">${S(p.x)}</p>`:""}
+  </div>`;
+}
+function vTrilhas(){
   const reqs = COURSES.filter(c=>c.r);
+  const nA = countBy(c=>c.p==="aca"), nP = countBy(c=>c.p==="pu");
+  const reg = [
+    {k:"act", t:{pt:"Abra o curso no Workday", es:"Abra el curso en Workday", en:"Open the course in Workday"},
+     b:{pt:"Clique no nome de um curso numa trilha acima, ou em “Abrir no Workday” em Encontrar um curso. Cada curso é um item de aprendizado no Workday. Se pedir login, entre com suas credenciais Accenture.",
+        es:"Haga clic en el nombre de un curso en una ruta de arriba, o en “Abrir en Workday” en Encontrar un curso. Cada curso es un ítem de aprendizaje en Workday. Si pide inicio de sesión, entre con sus credenciales de Accenture.",
+        en:"Click a course name in a path above, or “Open in Workday” in Find a course. Each course is a learning item in Workday. If asked to sign in, use your Accenture credentials."}},
+    {k:"", t:{pt:"Confira o pré-requisito", es:"Revise el requisito previo", en:"Check the prerequisite"},
+     b:{pt:"Três cursos exigem algo antes:", es:"Tres cursos exigen algo antes:", en:"Three courses need something first:"}, req:true},
+    {k:"act", t:{pt:"Inscreva-se", es:"Inscríbase", en:"Enroll"},
+     b:{pt:"Use a opção de inscrição da página do Workday. O curso passa a aparecer no seu aprendizado no Workday.",
+        es:"Use la opción de inscripción de la página de Workday. El curso pasa a aparecer en su aprendizaje en Workday.",
+        en:"Use the enroll option on the Workday page. The course then shows up in your learning in Workday."}},
+    {k:"act", t:{pt:"Faça o curso até o fim", es:"Haga el curso hasta el final", en:"Finish the course"},
+     b:{pt:"Tudo é autodirigido: faça no seu ritmo. Conclua todas as partes para que a conclusão fique registrada.",
+        es:"Todo es autoguiado: hágalo a su ritmo. Complete todas las partes para que la finalización quede registrada.",
+        en:"Everything is self-paced. Complete every part so your completion is recorded."}},
+    {k:"done", t:{pt:"Webinar ao vivo (opcional)", es:"Webinar en vivo (opcional)", en:"Live webinar (optional)"},
+     b:{pt:"Alguns cursos do OpenAI Academy têm sessão ao vivo. Adicione à agenda a partir de Encontrar um curso.",
+        es:"Algunos cursos de OpenAI Academy tienen sesión en vivo. Añádala al calendario desde Encontrar un curso.",
+        en:"Some OpenAI Academy courses have a live session. Add it to your calendar from Find a course."}}
+  ];
   return head(
-    S({pt:"Aprendizado · Catálogo OpenAI", es:"Aprendizaje · Catálogo OpenAI", en:"Learning · OpenAI catalog"}),
-    S({pt:"Todo o treinamento OpenAI", es:"Toda la formación OpenAI", en:"All OpenAI training"}),
-    S({pt:"O catálogo completo é autodirigido: você faz no seu ritmo. Comece por uma trilha ou filtre pelas habilidades e pelo provedor que combinam com o seu próximo passo. São "+COURSES.length+" cursos de dois provedores.",
-       es:"El catálogo completo es autoguiado: lo hace a su ritmo. Empiece por una ruta o filtre por las habilidades y el proveedor que mejor encajen con su próximo paso. Son "+COURSES.length+" cursos de dos proveedores.",
-       en:"The complete catalog is self-paced. Start with a learning path, or filter by the skills and provider that best match your next step. That's "+COURSES.length+" courses from two providers."}))
-  + `<h3 class="sec">${S({pt:"Os dois provedores",es:"Los dos proveedores",en:"The two providers"})}</h3>`
+    S({pt:"Aprendizado", es:"Aprendizaje", en:"Learning"}),
+    S({pt:"Trilhas de aprendizado", es:"Rutas de aprendizaje", en:"Learning paths"}),
+    S({pt:"Escolha uma trilha, não um curso solto. Todo mundo começa pela Trilha 1 e depois segue a trilha do seu perfil. Cada trilha já coloca os cursos em ordem, com os programas PartnerU primeiro onde se aplicam.",
+       es:"Elija una ruta, no un curso suelto. Todos empiezan por la Ruta 1 y luego siguen la ruta de su perfil. Cada ruta ya pone los cursos en orden, con los programas PartnerU primero donde aplican.",
+       en:"Pick a path, not a single course. Everyone starts with Path 1, then follows the path for their role. Each path puts the courses in order, with PartnerU programs first where they apply."}))
+  + `<div style="margin-top:28px">${pathCard(PATHS[0], 0)}</div>`
+  + `<h3 class="sec">${S({pt:"Trilhas por perfil",es:"Rutas por perfil",en:"Paths by role"})}</h3>`
+  + `<div class="paths">${PATHS.slice(1).map((p,i)=>pathCard(p, i+1)).join("")}</div>`
+  + `<h3 class="sec">${S({pt:"Como se inscrever",es:"Cómo inscribirse",en:"How to register"})}</h3>`
+  + `<div class="steps">${reg.map((s,i)=>`<div class="step"><div class="idx ${s.k}">${i+1}</div>
+      <div class="body"><h4>${S(s.t)}</h4><p>${S(s.b)}</p>${s.req?`<ul class="req">${reqs.map(c=>`<li><b>${c.n}</b><span>${S(REQ[c.r])}</span></li>`).join("")}</ul>`:""}</div></div>`).join("")}</div>`
+  + `<h3 class="sec">${S({pt:"De onde vêm os cursos",es:"De dónde vienen los cursos",en:"Where the courses come from"})}</h3>`
   + `<div class="grid2">
-      <div class="card prov aca">${provPill("aca")}
-        <div class="big num">${nA}</div><div class="unit">${S({pt:"cursos práticos",es:"cursos prácticos",en:"hands-on courses"})}</div>
-        <p>${S({pt:"Cursos práticos para aplicar IA no trabalho, construir com a API ou o Codex, e liderança.",es:"Cursos prácticos para aplicar IA en el trabajo, construir con la API o Codex, y liderazgo.",en:"Hands-on courses for applying AI at work, building with the API or Codex, and leadership."})}</p>
-        <ul>
-          <li>${S({pt:"Durações curtas e aproximadas: de ~45 min a ~3 h.",es:"Duraciones cortas y aproximadas: de ~45 min a ~3 h.",en:"Short, approximate durations: from ~45 min to ~3 hr."})}</li>
-          <li>${S({pt:"Alguns cursos têm <b>webinar ao vivo</b> com data marcada (veja <b>Encontrar um curso</b>).",es:"Algunos cursos tienen <b>webinar en vivo</b> con fecha (vea <b>Encontrar un curso</b>).",en:"Some courses come with a scheduled <b>live webinar</b> (see <b>Find a course</b>)."})}</li>
-        </ul>
-        <button class="wd" onclick="pick('prov','aca')">${S({pt:"Ver os cursos do OpenAI Academy",es:"Ver los cursos de OpenAI Academy",en:"See the OpenAI Academy courses"})}${ICO.arrow}</button></div>
-      <div class="card prov pu">${provPill("pu")}
-        <div class="big num">${nP}</div><div class="unit">${S({pt:"programas de practitioner",es:"programas de practitioner",en:"practitioner programs"})}</div>
-        <p>${S({pt:"Programas de practitioner para descoberta, desenho técnico, implantação e especialização em cibersegurança.",es:"Programas de practitioner para descubrimiento, diseño técnico, implementación y especialización en ciberseguridad.",en:"Practitioner programs for discovery, technical shaping, deployment, and cybersecurity specialization."})}</p>
-        <ul>
-          <li>${S({pt:"Mais longos: de 1 h a mais de 4 h cada.",es:"Más largos: de 1 h a más de 4 h cada uno.",en:"Longer: from 1 hr to over 4 hrs each."})}</li>
-          <li>${S({pt:"As descrições tratam de oportunidades de clientes: qualificar, desenhar e implantar soluções.",es:"Las descripciones tratan de oportunidades de clientes: calificar, diseñar e implementar soluciones.",en:"The descriptions center on customer opportunities: qualifying, shaping and deploying solutions."})}</li>
-          <li>${S({pt:"Três deles têm <b>pré-requisito</b> (abaixo).",es:"Tres de ellos tienen <b>requisito previo</b> (abajo).",en:"Three of them have a <b>prerequisite</b> (below)."})}</li>
-        </ul>
+      <div class="card">${provPill("pu")}<h4 style="margin-top:12px">${nP} ${S({pt:"programas de practitioner",es:"programas de practitioner",en:"practitioner programs"})}</h4>
+        <p>${S({pt:"Descoberta com clientes, desenho técnico, implantação e cibersegurança. De 1 h a mais de 4 h cada.",es:"Descubrimiento con clientes, diseño técnico, implementación y ciberseguridad. De 1 h a más de 4 h cada uno.",en:"Client discovery, technical shaping, deployment and cybersecurity. From 1 hr to over 4 hrs each."})}</p>
         <button class="wd" onclick="pick('prov','pu')">${S({pt:"Ver os programas PartnerU",es:"Ver los programas PartnerU",en:"See the PartnerU programs"})}${ICO.arrow}</button></div>
-    </div>`
-  + `<div class="info"><span class="callout-h">${S({pt:"Todo curso mostra o selo OpenAI Badge",es:"Todo curso muestra el sello OpenAI Badge",en:"Every course shows the OpenAI Badge tag"})}</span>${S({
-      pt:"Os "+COURSES.length+" cursos, dos dois provedores, mostram o selo <b>OpenAI Badge</b> no catálogo. Cada card leva a um item de aprendizado no <b>Workday</b>.",
-      es:"Los "+COURSES.length+" cursos, de ambos proveedores, muestran el sello <b>OpenAI Badge</b> en el catálogo. Cada tarjeta lleva a un ítem de aprendizaje en <b>Workday</b>.",
-      en:"All "+COURSES.length+" courses, from both providers, show the <b>OpenAI Badge</b> tag in the catalog. Each card links to a learning item in <b>Workday</b>."})}</div>`
-  + `<div class="alert"><span class="callout-h">${S({pt:"Confira o pré-requisito antes de se inscrever",es:"Revise el requisito previo antes de inscribirse",en:"Check the prerequisite before you enroll"})}</span>${S({
-      pt:"Estes cursos aparecem com um selo vermelho de requisito no catálogo.",
-      es:"Estos cursos aparecen con un sello rojo de requisito en el catálogo.",
-      en:"These courses show a red requirement tag in the catalog."})}
-      <ul class="req">${reqs.map(c=>`<li><b>${c.n}</b><span>${S(REQ[c.r])}</span></li>`).join("")}</ul></div>`
-  + `<h3 class="sec">${S({pt:"Escolha por área",es:"Elija por área",en:"Pick by learning area"})}</h3>`
-  + `<p class="lede">${S({pt:"As 6 áreas de aprendizado do catálogo. Clique em uma para abrir a lista já filtrada.",es:"Las 6 áreas de aprendizaje del catálogo. Haga clic en una para abrir la lista ya filtrada.",en:"The catalog's 6 learning areas. Click one to open the list already filtered."})}</p>`
-  + `<div class="areas">${Object.keys(AREAS).map(k=>{
-      const a = countBy(c=>c.p==="aca"&&c.a.includes(k)), p = countBy(c=>c.p==="pu"&&c.a.includes(k));
-      return `<button class="area" onclick="pick('area','${k}')"><b>${S(AREAS[k])}</b>
-        <span class="cnt">${a?`<span class="pill aca nc">Academy · ${a}</span>`:""}${p?`<span class="pill pu nc">PartnerU · ${p}</span>`:""}</span>
-        <span class="go">${S({pt:"Ver cursos",es:"Ver cursos",en:"See courses"})}${ICO.arrow}</span></button>`;}).join("")}</div>`
-  + `<h3 class="sec">${S({pt:"Ainda sem acesso às ferramentas?",es:"¿Aún sin acceso a las herramientas?",en:"No access to the tools yet?"})}</h3>`
-  + `<div class="grid2">
-      <div class="card"><span class="pill">ChatGPT</span><h4 style="margin-top:9px">${S({pt:"Pedir o ChatGPT",es:"Solicitar ChatGPT",en:"Request ChatGPT"})}</h4>
-        <p>${S({pt:"A licença do ChatGPT Enterprise sai em 4 passos, começando pela AI Platform Interest List (veja <b>Pedir acesso</b>). O ChatGPT Solutions Practitioner exige ChatGPT.",
-               es:"La licencia de ChatGPT Enterprise sale en 4 pasos, empezando por la AI Platform Interest List (vea <b>Solicitar acceso</b>). ChatGPT Solutions Practitioner requiere ChatGPT.",
-               en:"A ChatGPT Enterprise license takes 4 steps, starting with the AI Platform Interest List (see <b>Request access</b>). ChatGPT Solutions Practitioner requires ChatGPT."})}</p>
-        <p style="font-size:14px;color:var(--mut)">${S({pt:"O botão “Request ChatGPT” do site da parceria abre <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>esta página do Software Catalog</a>.",
-               es:"El botón “Request ChatGPT” del sitio de la alianza abre <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>esta página del Software Catalog</a>.",
-               en:"The partnership site's “Request ChatGPT” button opens <a href='"+LINK.reqChatGPT+"' target='_blank' rel='noopener'>this Software Catalog page</a>."})}</p>
-        <button class="wd" onclick="go('acesso')">${S({pt:"Ver os 4 passos",es:"Ver los 4 pasos",en:"See the 4 steps"})}${ICO.arrow}</button></div>
-      <div class="card"><span class="pill">Codex</span><h4 style="margin-top:9px">${S({pt:"Pedir o Codex",es:"Solicitar Codex",en:"Request Codex"})}</h4>
-        <p>${S({pt:"Pedido pelo link do botão “Request Codex” do site da parceria.",es:"Solicitud por el enlace del botón “Request Codex” del sitio de la alianza.",en:"Requested through the link behind the partnership site's “Request Codex” button."})}</p>
-        ${btn(LINK.reqCodex, S({pt:"Pedir Codex",es:"Solicitar Codex",en:"Request Codex"}))}</div>
+      <div class="card">${provPill("aca")}<h4 style="margin-top:12px">${nA} ${S({pt:"cursos práticos",es:"cursos prácticos",en:"hands-on courses"})}</h4>
+        <p>${S({pt:"IA no dia a dia, construir com a API ou o Codex, e liderança. De ~45 min a ~3 h, alguns com webinar ao vivo.",es:"IA en el día a día, construir con la API o Codex, y liderazgo. De ~45 min a ~3 h, algunos con webinar en vivo.",en:"Everyday AI, building with the API or Codex, and leadership. From ~45 min to ~3 hr, some with a live webinar."})}</p>
+        <button class="wd" onclick="pick('prov','aca')">${S({pt:"Ver os cursos do OpenAI Academy",es:"Ver los cursos de OpenAI Academy",en:"See the OpenAI Academy courses"})}${ICO.arrow}</button></div>
     </div>`
   + `<h3 class="sec">${S({pt:"Ainda falta nesta seção",es:"Aún falta en esta sección",en:"Still missing in this section"})}</h3>
      <div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
-       <li>Any official recommended starting route (the equivalent of the Anthropic guide's “Two minimum routes”), if one exists.</li>
-       <li>What the OpenAI Badge is and where it shows up (e.g., Credly, Workday profile), and whether it is different from a certification.</li>
+       <li>What the official “OpenAI Learning Paths” page on the partnership site contains, so these suggested paths can be matched to it or replaced.</li>
+       <li>The exact Workday button labels for enrolling, and whether PartnerU or OpenAI Academy content asks for a separate account (and with which email).</li>
+       <li>What the OpenAI Badge is and where it shows up (e.g., Credly, Workday profile).</li>
+       <li>Other OpenAI webinars beyond the one in the catalog: title, date and time, link.</li>
      </ul></div>`
-  + `<p class="note">${S({pt:"Fonte",es:"Fuente",en:"Source"})}: ${S({pt:"catálogo “All OpenAI training” do site Accenture × OpenAI (aba Learning), consultado em 15/dez/2026.",es:"catálogo “All OpenAI training” del sitio Accenture × OpenAI (pestaña Learning), consultado el 15/dic/2026.",en:"the “All OpenAI training” catalog on the Accenture × OpenAI site (Learning tab), reviewed Dec 15, 2026."})} <a href="${LINK.catalog}" target="_blank" rel="noopener">${S({pt:"Abrir o catálogo",es:"Abrir el catálogo",en:"Open the catalog"})} →</a></p>`;
+  + `<p class="note">${S({pt:"As trilhas são sugestão deste guia, montadas a partir das descrições do catálogo “All OpenAI training” (consultado em 15/dez/2026).",es:"Las rutas son una sugerencia de esta guía, armadas a partir de las descripciones del catálogo “All OpenAI training” (consultado el 15/dic/2026).",en:"These paths are this guide's suggestion, built from the course descriptions in the “All OpenAI training” catalog (reviewed Dec 15, 2026)."})}
+     <a href="${LINK.learnPaths}" target="_blank" rel="noopener">${S({pt:"OpenAI Learning Paths no site da parceria",es:"OpenAI Learning Paths en el sitio de la alianza",en:"OpenAI Learning Paths on the partnership site"})} →</a></p>`;
 }
 
 /* ============================================================
-   VIEW 2 — CATÁLOGO COM FILTROS
+   VIEW — ENCONTRAR UM CURSO (filtros numa linha, cursos que expandem ao clicar)
    ============================================================ */
 function vCatalogo(){
   const opt = (v, cur, label) => `<option value="${v}"${v===cur?" selected":""}>${label}</option>`;
@@ -613,67 +700,65 @@ function vCatalogo(){
   return head(
     S({pt:"Aprendizado · Catálogo OpenAI", es:"Aprendizaje · Catálogo OpenAI", en:"Learning · OpenAI catalog"}),
     S({pt:"Encontre seu próximo curso", es:"Encuentre su próximo curso", en:"Find your next course"}),
-    S({pt:"Filtre por provedor e área, ordene como preferir. Os horários dos webinars aparecem no seu fuso.",
-       es:"Filtre por proveedor y área, ordene como prefiera. Los horarios de los webinars aparecen en su zona horaria.",
-       en:"Filter by provider and area, sort however you like. Webinar times are shown in your time zone."}))
-  + `<div class="finder">
-      <div class="hd"><h3>${S({pt:"Filtros",es:"Filtros",en:"Filters"})}</h3><span class="count num" id="count"></span></div>
-      <div class="sched">
-        <div class="fld"><label for="fSched">${S({pt:"Agenda de webinars",es:"Agenda de webinars",en:"Webinar schedule"})}</label>
-          <select id="fSched" onchange="setF('sched',this.value)">
-            ${opt("auto",F.sched,S({pt:"Automático pelo meu fuso",es:"Automático por mi zona horaria",en:"Automatic for my time zone"}))}
-            ${opt("amer",F.sched,S(REG.amer.n))}
-            ${opt("apac",F.sched,S(REG.apac.n))}
-          </select></div>
-        <div class="rec"><b>${F.sched==="auto"?S({pt:"Agenda recomendada: ",es:"Agenda recomendada: ",en:"Recommended schedule: "}):S({pt:"Agenda: ",es:"Agenda: ",en:"Schedule: "})}${S(REG[r].n)}</b>
-          <span>${S(REG[r].d)}</span>
-          <span>${S({pt:"Horários em: ",es:"Horarios en: ",en:"Times shown in: "})}${esc(TZ)}</span></div>
-      </div>
-      <div class="filters">
-        <div class="fld"><label for="fProv">${S({pt:"Provedor",es:"Proveedor",en:"Provider"})}</label>
-          <select id="fProv" onchange="setF('prov',this.value)">
-            ${opt("all",F.prov,S({pt:"Todos os provedores",es:"Todos los proveedores",en:"All providers"}))}
-            ${Object.keys(PROV).map(k=>opt(k,F.prov,PROV[k].name)).join("")}
-          </select></div>
-        <div class="fld"><label for="fArea">${S({pt:"Área de aprendizado",es:"Área de aprendizaje",en:"Learning area"})}</label>
-          <select id="fArea" onchange="setF('area',this.value)">
-            ${opt("all",F.area,S({pt:"Todas as áreas",es:"Todas las áreas",en:"All areas"}))}
-            ${Object.keys(AREAS).map(k=>opt(k,F.area,S(AREAS[k]))).join("")}
-          </select></div>
-        <div class="fld"><label for="fSort">${S({pt:"Ordenar por",es:"Ordenar por",en:"Sort by"})}</label>
-          <select id="fSort" onchange="setF('sort',this.value)">
-            ${opt("seq",F.sort,S({pt:"Sequência do provedor",es:"Secuencia del proveedor",en:"Provider learning sequence"}))}
-            ${opt("title",F.sort,S({pt:"Título do curso",es:"Título del curso",en:"Course title"}))}
-            ${opt("time",F.sort,S({pt:"Tempo estimado",es:"Tiempo estimado",en:"Estimated time"}))}
-          </select></div>
-      </div>
-      <button class="reset" id="reset" onclick="resetF()">${ICO.x}${S({pt:"Limpar filtros",es:"Limpiar filtros",en:"Clear filters"})}</button>
+    S({pt:"Clique em um curso para ver a descrição e o link do Workday.",
+       es:"Haga clic en un curso para ver la descripción y el enlace de Workday.",
+       en:"Click a course to see its description and Workday link."}))
+  + `<div class="fline">
+      <select id="fProv" aria-label="${S({pt:"Provedor",es:"Proveedor",en:"Provider"})}" onchange="setF('prov',this.value)">
+        ${opt("all",F.prov,S({pt:"Todos os provedores",es:"Todos los proveedores",en:"All providers"}))}
+        ${Object.keys(PROV).map(k=>opt(k,F.prov,PROV[k].name)).join("")}
+      </select>
+      <select id="fArea" aria-label="${S({pt:"Área de aprendizado",es:"Área de aprendizaje",en:"Learning area"})}" onchange="setF('area',this.value)">
+        ${opt("all",F.area,S({pt:"Todas as áreas",es:"Todas las áreas",en:"All areas"}))}
+        ${Object.keys(AREAS).map(k=>opt(k,F.area,S(AREAS[k]))).join("")}
+      </select>
+      <select id="fSort" aria-label="${S({pt:"Ordenar por",es:"Ordenar por",en:"Sort by"})}" onchange="setF('sort',this.value)">
+        ${opt("seq",F.sort,S({pt:"Ordem: sequência do provedor",es:"Orden: secuencia del proveedor",en:"Sort: provider sequence"}))}
+        ${opt("title",F.sort,S({pt:"Ordem: título",es:"Orden: título",en:"Sort: title"}))}
+        ${opt("time",F.sort,S({pt:"Ordem: tempo estimado",es:"Orden: tiempo estimado",en:"Sort: estimated time"}))}
+      </select>
+      <select id="fSched" aria-label="${S({pt:"Agenda de webinars",es:"Agenda de webinars",en:"Webinar schedule"})}" onchange="setF('sched',this.value)">
+        ${opt("auto",F.sched,S({pt:"Webinars: automático",es:"Webinars: automático",en:"Webinars: automatic"})+" ("+S(REG[r].n)+")")}
+        ${opt("amer",F.sched,S({pt:"Webinars: ",es:"Webinars: ",en:"Webinars: "})+S(REG.amer.n))}
+        ${opt("apac",F.sched,S({pt:"Webinars: ",es:"Webinars: ",en:"Webinars: "})+S(REG.apac.n))}
+      </select>
+      <button class="reset" id="reset" onclick="resetF()">${ICO.x}${S({pt:"Limpar",es:"Limpiar",en:"Clear"})}</button>
+      <span class="count num" id="count"></span>
     </div>
     <div class="courses" id="courses"></div>`
-  + `<p class="note">${S({pt:"As áreas de cada curso foram atribuídas por este guia a partir da descrição; alguns cursos aparecem em duas áreas. Durações com “~” são aproximadas (OpenAI Academy).",
-        es:"Las áreas de cada curso fueron asignadas por esta guía a partir de la descripción; algunos cursos aparecen en dos áreas. Las duraciones con “~” son aproximadas (OpenAI Academy).",
-        en:"This guide assigned each course's area from its description; some courses sit in two areas. Durations with “~” are approximate (OpenAI Academy)."})}</p>`;
+  + `<p class="note">${S({pt:"Todos os cursos mostram o selo OpenAI Badge no catálogo. As áreas de cada curso foram atribuídas por este guia a partir da descrição; alguns cursos aparecem em duas áreas. Durações com “~” são aproximadas (OpenAI Academy). Horários de webinar no seu fuso: ",
+        es:"Todos los cursos muestran el sello OpenAI Badge en el catálogo. Las áreas de cada curso fueron asignadas por esta guía a partir de la descripción; algunos cursos aparecen en dos áreas. Las duraciones con “~” son aproximadas (OpenAI Academy). Horarios de webinar en su zona horaria: ",
+        en:"Every course shows the OpenAI Badge tag in the catalog. This guide assigned each course's area from its description; some courses sit in two areas. Durations with “~” are approximate (OpenAI Academy). Webinar times in your time zone: "})}${esc(TZ)}.</p>`;
 }
 function courseCard(c){
-  return `<article class="course ${PROV[c.p].cls}">
-    <h4>${c.n}</h4>
-    <div class="tags"><span class="pill badge">${BADGE_ICO}OpenAI Badge</span>${provPill(c.p)}${c.r?`<span class="pill rd nc">${S(REQ[c.r])}</span>`:""}</div>
-    <div class="dur">${ICO.clock}${fmtDur(c.m, c.ap)}</div>
-    <p>${S(c.d)}</p>
-    ${webinarBlock(c)}
-    <div class="area-l">${c.a.map(k=>S(AREAS[k])).join(" · ")}</div>
-    ${btn(c.u, S({pt:"Abrir no Workday",es:"Abrir en Workday",en:"Open in Workday"}))}
-  </article>`;
+  const live = (WEBINARS[c.id]||[]).some(w=>w.reg===region() && new Date(w.end).getTime() > Date.now());
+  return `<details class="course ${PROV[c.p].cls}">
+    <summary><div><span class="nm">${c.n}</span>
+        <div class="tags">${provPill(c.p)}${c.r?`<span class="pill rd nc">${S(REQ[c.r])}</span>`:""}${live?`<span class="pill">${S({pt:"Webinar ao vivo",es:"Webinar en vivo",en:"Live webinar"})}</span>`:""}</div></div>
+      <span class="dur">${ICO.clock}${fmtDur(c.m, c.ap)}</span>${ICO.chev}</summary>
+    <div class="cb">
+      <p>${S(c.d)}</p>
+      ${webinarBlock(c)}
+      <div class="area-l">${c.a.map(k=>S(AREAS[k])).join(" · ")}</div>
+      ${btn(c.u, S({pt:"Abrir no Workday",es:"Abrir en Workday",en:"Open in Workday"}))}
+    </div>
+  </details>`;
 }
 function renderCourses(){
   const box = document.getElementById("courses"); if(!box) return;
   let list = COURSES.filter(c => (F.prov==="all"||c.p===F.prov) && (F.area==="all"||c.a.includes(F.area)));
   if(F.sort==="title") list = [...list].sort((a,b)=>a.n.localeCompare(b.n, LOC()));
   if(F.sort==="time")  list = [...list].sort((a,b)=>a.m-b.m);
-  box.innerHTML = list.length ? list.map(courseCard).join("")
-    : `<div class="empty">${S({pt:"Nenhum curso com essa combinação. Tente outra área ou provedor.",es:"Ningún curso con esa combinación. Pruebe otra área o proveedor.",en:"No course matches that combination. Try another area or provider."})}</div>`;
+  let html;
+  if(!list.length) html = `<div class="empty">${S({pt:"Nenhum curso com essa combinação. Tente outra área ou provedor.",es:"Ningún curso con esa combinación. Pruebe otra área o proveedor.",en:"No course matches that combination. Try another area or provider."})}</div>`;
+  else if(F.sort==="seq") html = Object.keys(PROV).map(p=>{   // agrupado por provedor, PartnerU primeiro
+      const g = list.filter(c=>c.p===p);
+      return g.length ? `<div class="cgrp">${provPill(p)}<span class="num">${g.length}</span></div>${g.map(courseCard).join("")}` : "";
+    }).join("");
+  else html = list.map(courseCard).join("");
+  box.innerHTML = html;
   const n = list.length;
-  document.getElementById("count").textContent = S({pt:n+(n===1?" curso exibido":" cursos exibidos"),es:n+(n===1?" curso mostrado":" cursos mostrados"),en:n+(n===1?" course shown":" courses shown")});
+  document.getElementById("count").textContent = S({pt:n+(n===1?" curso":" cursos"),es:n+(n===1?" curso":" cursos"),en:n+(n===1?" course":" courses")});
   document.getElementById("reset").style.visibility = (F.prov!=="all"||F.area!=="all"||F.sort!=="seq") ? "visible" : "hidden";
 }
 function setF(k, v){ F[k]=v; if(k==="sched") renderView(); else renderCourses(); }
@@ -687,23 +772,6 @@ function pick(k, v){ F.prov="all"; F.area="all"; F[k]=v; go("catalogo"); }
    Títulos em 3 idiomas (ficam); listas de pendências só em inglês (saem quando a seção for escrita).
    ============================================================ */
 const OUTLINES = {
-  contexto:{
-    eb:{pt:"Contexto", es:"Contexto", en:"Context"},
-    ti:{pt:"Por que agora", es:"Por qué ahora", en:"Why now"},
-    secs:[
-      {h:{pt:"O que foi anunciado", es:"Qué se anunció", en:"What was announced"},
-       need:["The official Accenture × OpenAI partnership announcement: link (Newsroom or internal) and date.",
-             "What Accenture's OpenAI Business Group is (scope, when it was formed). The pinned post names it but doesn't describe it.",
-             "The 2–3 main commitments of the partnership you want highlighted (as stated in the announcement)."],
-       have:["The Accenture × OpenAI site's tagline: “Stronger together: platform and industry at scale”.",
-             "Accenture has an OpenAI Business Group; the OpenAI community on Viva Engage is led by CIO in partnership with it (pinned post)."]},
-      {h:{pt:"O que muda para você", es:"Qué cambia para usted", en:"What changes for you"},
-       need:["Whether OpenAI badges or credentials count for Accenture (e.g., toward a partner tier or target).",
-             "Any free period, voucher or cost rule for OpenAI training or credentials.",
-             "Whether learning requires a ChatGPT or Codex license, or can start without one."]},
-      {h:{pt:"Fonte", es:"Fuente", en:"Source"},
-       need:["The source link(s) to cite at the bottom of the section."]}
-    ]},
   caminho:{
     eb:{pt:"Visão geral", es:"Visión general", en:"Overview"},
     ti:{pt:"O caminho", es:"El camino", en:"The path"},
@@ -715,33 +783,6 @@ const OUTLINES = {
       {h:{pt:"A ordem que economiza tempo", es:"El orden que ahorra tiempo", en:"The order that saves time"},
        need:["The first thing someone must do (e.g., which account to create on OpenAI Academy / PartnerU, and with which email)."]}
     ]},
-  apoio:{
-    eb:{pt:"Comunidade", es:"Comunidad", en:"Community"},
-    ti:{pt:"Comunidade e apoio", es:"Comunidad y apoyo", en:"Community and support"},
-    secs:[
-      {h:{pt:"Brasil / LATAM", es:"Brasil / LATAM", en:"Brazil / LATAM"},
-       need:["Any local OpenAI study group: name, schedule (day, time, time zone), calendar invite (.ics) and Teams channel link.",
-             "Who to ask to join, if it is not open."]},
-      {h:{pt:"Global", es:"Global", en:"Global"},
-       body:() => `<div class="grid2"><div class="card"><span class="pill">Viva Engage</span>
-         <h4 style="margin-top:9px">OpenAI</h4>
-         <p>${S({pt:"O ponto central de notícias e suporte sobre OpenAI e ChatGPT Enterprise. Os posts fixados trazem o acesso à licença e ao Codex e os principais recursos: guias e treinamentos.",
-                 es:"El punto central de noticias y soporte sobre OpenAI y ChatGPT Enterprise. Los posts fijados explican el acceso a la licencia y a Codex y los recursos clave: guías y formación.",
-                 en:"Your hub for OpenAI and ChatGPT Enterprise news and support. Pinned posts cover license and Codex access and key resources: guides and training."})}</p>
-         <p>${S({pt:"Especialistas da OpenAI acompanham a comunidade e respondem em até 24 horas. Ela é conduzida pelo CIO em parceria com o OpenAI Business Group da Accenture.",
-                 es:"Expertos de OpenAI siguen la comunidad y responden en un plazo de 24 horas. La lidera el CIO en alianza con el OpenAI Business Group de Accenture.",
-                 en:"OpenAI experts monitor it and answer questions within 24 hours. It's led by CIO in partnership with Accenture's OpenAI Business Group."})}</p>
-         ${btn(LINK.community, S({pt:"Entrar na comunidade",es:"Entrar a la comunidad",en:"Join the community"}))}</div></div>`,
-       need:["Any other global OpenAI communities (Viva Engage or Teams): name, link and purpose."]},
-      {h:{pt:"Recursos Accenture", es:"Recursos Accenture", en:"Accenture resources"},
-       body:() => `<div class="grid2"><div class="card"><span class="pill">${S({pt:"Site da parceria",es:"Sitio de la alianza",en:"Partnership site"})}</span>
-         <h4 style="margin-top:9px">Accenture × OpenAI · ${S({pt:"Todos os cursos",es:"Todos los cursos",en:"All courses"})}</h4>
-         <p>${S({pt:"O catálogo “All OpenAI training”, com os 23 cursos do OpenAI Academy e do PartnerU.",es:"El catálogo “All OpenAI training”, con los 23 cursos de OpenAI Academy y PartnerU.",en:"The “All OpenAI training” catalog, with the 23 OpenAI Academy and PartnerU courses."})}</p>
-         ${btn(LINK.catalog, S({pt:"Abrir",es:"Abrir",en:"Open"}))}</div></div>`,
-       need:["Other internal pages for OpenAI at Accenture: learning hub, onboarding guide on KX, internal FAQs, reusable assets or skills. Name + link + one line each."]},
-      {h:{pt:"Boas práticas de uso", es:"Buenas prácticas de uso", en:"Usage good practices"},
-       need:["Optional: any Accenture guidance on sharing ChatGPT content (projects, GPTs, links) with colleagues or clients."]}
-    ]},
   interno:{
     eb:{pt:"Accenture", es:"Accenture", en:"Accenture"},
     ti:{pt:"Cursos pela Accenture (Workday)", es:"Cursos por Accenture (Workday)", en:"Accenture courses (Workday)"},
@@ -751,20 +792,6 @@ const OUTLINES = {
       {h:{pt:"Lançamento de horas no MyTE", es:"Imputación de horas en MyTE", en:"Charging hours in MyTE"},
        need:["How to charge training hours for these courses and the 23 catalog courses (which WBS, how many hours allowed), or confirmation that each Workday page states it."]}
     ]},
-  perfis:{
-    eb:{pt:"Trilhas", es:"Rutas", en:"Tracks"},
-    ti:{pt:"Trilhas por perfil", es:"Rutas por perfil", en:"Tracks by role"},
-    secs:[
-      {h:{pt:"Trilhas por perfil", es:"Rutas por perfil", en:"Tracks by role"},
-       need:["The official tracks, if any exist (who published them and when): role name → ordered list of courses → credential it leads to.",
-             "If there are no official tracks: confirmation that you want me to propose some from the catalog, clearly labeled as this guide's suggestion."]},
-      {h:{pt:"Cursos por produto", es:"Cursos por producto", en:"Courses by product"},
-       need:["Confirmation that grouping the 23 catalog courses by product (ChatGPT, Codex, API, Cyber) is useful; I can build it from the course descriptions."],
-       have:["The 23 courses, their providers, durations and descriptions (see Find a course)."]},
-      {h:{pt:"Webinars", es:"Webinars", en:"Webinars"},
-       need:["Other OpenAI webinars beyond the one in the catalog (Get Started with Codex, Dec 16, 2026): title, date and time, link."],
-       have:["Per the pinned post, OpenAI hosts regular live trainings, with the calendar on the partnership site's Learn page."]}
-    ]},
   certs:{
     eb:{pt:"Credenciais", es:"Credenciales", en:"Credentials"},
     ti:{pt:"Certificações", es:"Certificaciones", en:"Certifications"},
@@ -772,7 +799,8 @@ const OUTLINES = {
       {h:{pt:"Existe certificação?", es:"¿Existe certificación?", en:"Is there a certification?"},
        need:["Whether OpenAI has formal, proctored certifications, or only the course badges. Everything below depends on this answer."],
        have:["Every catalog course shows “OpenAI Badge”.",
-             "PartnerU programs are named “… Practitioner”."]},
+             "PartnerU programs are named “… Practitioner”.",
+             "The partnership announcement (Dec 1, 2025) commits Accenture to the largest number of professionals upskilled through “OpenAI Certifications”. It doesn't say what format they take."]},
       {h:{pt:"As certificações", es:"Las certificaciones", en:"The certifications"},
        need:["For each one: name, level, intended audience, price, number of questions, duration, and whether it counts for Accenture."]},
       {h:{pt:"Como se inscrever", es:"Cómo inscribirse", en:"How to enroll"},
@@ -813,16 +841,13 @@ function vAcesso(){
   };
   const steps = [
     {k:"act", t:{pt:"Envie seu pedido", es:"Envíe su solicitud", en:"Submit your request"},
-     b:`<p>${S({pt:"Acesse a "+ext(LINK.interestList,"AI Platform Interest List")+" e envie seu pedido informando uma WBS válida.",
-                es:"Vaya a la "+ext(LINK.interestList,"AI Platform Interest List")+" y envíe su solicitud indicando una WBS válida.",
-                en:"Go to the "+ext(LINK.interestList,"AI Platform Interest List")+" and submit your request, providing a valid WBS."})}</p>
+     b:`<p>${S({pt:"Acesse a "+ext(LINK.interestList,"AI Platform Interest List")+" e envie seu pedido informando uma WBS cobrável de cliente.",
+                es:"Vaya a la "+ext(LINK.interestList,"AI Platform Interest List")+" y envíe su solicitud indicando una WBS facturable a cliente.",
+                en:"Go to the "+ext(LINK.interestList,"AI Platform Interest List")+" and submit your request, providing a client-chargeable WBS."})}</p>
         <ul>
-          <li>${S({pt:"<b>WBS cobrável de cliente?</b> Seu pedido pode ser aprovado automaticamente. Use o "+ext(LINK.wbsLookup,"WBS Lookup no ICM")+" para confirmar se a WBS aparece como \"EXTERNAL CHARGEABLE SERVICES\" na categoria \"Description\".",
-                   es:"<b>¿WBS facturable a cliente?</b> Su solicitud puede aprobarse automáticamente. Use el "+ext(LINK.wbsLookup,"WBS Lookup en ICM")+" para confirmar si la WBS figura como \"EXTERNAL CHARGEABLE SERVICES\" en la categoría \"Description\".",
-                   en:"<b>Client-chargeable WBS?</b> Your request can be automatically approved. Use the "+ext(LINK.wbsLookup,"WBS Lookup in ICM")+" to confirm whether your WBS is classified as \"EXTERNAL CHARGEABLE SERVICES\" under the \"Description\" category."})}</li>
-          <li>${S({pt:"<b>WBS interna?</b> O pedido vai para revisão da sua organização. O prazo de aprovação pode variar.",
-                   es:"<b>¿WBS interna?</b> La solicitud pasa a revisión de su organización. El plazo de aprobación puede variar.",
-                   en:"<b>Internal WBS?</b> Your request is routed to your organization for review. Approval timelines may vary."})}</li>
+          <li>${S({pt:"Com WBS cobrável de cliente, seu pedido pode ser aprovado automaticamente. Use o "+ext(LINK.wbsLookup,"WBS Lookup no ICM")+" para confirmar se a WBS aparece como \"EXTERNAL CHARGEABLE SERVICES\" na categoria \"Description\".",
+                   es:"Con WBS facturable a cliente, su solicitud puede aprobarse automáticamente. Use el "+ext(LINK.wbsLookup,"WBS Lookup en ICM")+" para confirmar si la WBS figura como \"EXTERNAL CHARGEABLE SERVICES\" en la categoría \"Description\".",
+                   en:"With a client-chargeable WBS, your request can be automatically approved. Use the "+ext(LINK.wbsLookup,"WBS Lookup in ICM")+" to confirm your WBS is classified as \"EXTERNAL CHARGEABLE SERVICES\" under the \"Description\" category."})}</li>
         </ul>${btn(LINK.interestList, "AI Platform Interest List")}`},
     {k:"mail", t:{pt:"Chega o e-mail com os próximos passos", es:"Llega el correo con los próximos pasos", en:"An email with next steps arrives"},
      b:`<p>${S({pt:"Se o pedido for aprovado, você recebe um e-mail com as instruções para pedir a licença do ChatGPT Enterprise no Software Catalog. Só procure esse e-mail depois de ter enviado o pedido do passo 1.",
@@ -843,9 +868,17 @@ function vAcesso(){
   ];
   return head(
     S({pt:"Acesso", es:"Acceso", en:"Access"}),
-    S({pt:"Como obter ou restaurar sua licença do ChatGPT Enterprise", es:"Cómo obtener o restaurar su licencia de ChatGPT Enterprise", en:"How to get or restore your ChatGPT Enterprise license"}),
-    S({pt:"São 4 passos, e 2 deles exigem ação sua.", es:"Son 4 pasos, y 2 de ellos requieren acción suya.", en:"It's a 4-step process, and two of those steps require action from you."}))
-  + `<h3 class="sec">${S({pt:"Os 4 passos",es:"Los 4 pasos",en:"The 4 steps"})}</h3>`
+    S({pt:"Pedir Codex e ChatGPT Enterprise", es:"Solicitar Codex y ChatGPT Enterprise", en:"Request Codex and ChatGPT Enterprise"}),
+    S({pt:"Peça o Codex primeiro: o acesso sai em ondas. Depois, a licença do ChatGPT Enterprise, em 4 passos.", es:"Pida Codex primero: el acceso sale por olas. Después, la licencia de ChatGPT Enterprise, en 4 pasos.", en:"Request Codex first: access is released in waves. Then the ChatGPT Enterprise license, in 4 steps."}))
+  + `<div class="hero"><div><span class="pill">Codex</span>
+      <h3>${S({pt:"Peça o Codex agora",es:"Solicite Codex ahora",en:"Request Codex now"})}</h3>
+      <p>${S({pt:"O pedido é feito pelo link do botão “Request Codex” do site da parceria.",es:"La solicitud se hace por el enlace del botón “Request Codex” del sitio de la alianza.",en:"Request it through the link behind the partnership site's “Request Codex” button."})}</p>
+      <div class="wave"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${S({pt:"O acesso é liberado em ondas.",es:"El acceso se libera por olas.",en:"Access is given out in waves."})}</b> ${S({
+        pt:"As licenças do Codex estão sendo liberadas aos poucos, onda a onda. Fazer o pedido não significa acesso imediato.",
+        es:"Las licencias de Codex se están liberando de forma progresiva, ola a ola. Hacer la solicitud no significa acceso inmediato.",
+        en:"Codex licenses are being released progressively, wave by wave. Requesting it doesn't mean immediate access."})}</span></div></div>
+      ${LINK.reqCodex?`<a class="wd ext inv" href="${LINK.reqCodex}" target="_blank" rel="noopener">${S({pt:"Pedir Codex",es:"Solicitar Codex",en:"Request Codex"})}${ICO.ext}</a>`:btn("", "")}</div>`
+  + `<h3 class="sec">${S({pt:"ChatGPT Enterprise: os 4 passos",es:"ChatGPT Enterprise: los 4 pasos",en:"ChatGPT Enterprise: the 4 steps"})}</h3>`
   + `<div class="steps">${steps.map((s,i)=>`<div class="step"><div class="idx ${s.k==="act"?"act":s.k==="done"?"done":""}">${i+1}</div>
       <div class="body"><div class="top"><h4>${S(s.t)}</h4><span class="who ${s.k==="act"?"act":""}">${S(WHO[s.k])}</span></div>${s.b}</div></div>`).join("")}</div>`
   + `<h3 class="sec">${S({pt:"O que muda o seu caminho",es:"Qué cambia su camino",en:"What affects your path"})}</h3>`
@@ -853,9 +886,8 @@ function vAcesso(){
       <div class="card"><h4>${S({pt:"Por nível de carreira",es:"Por nivel de carrera",en:"By career level"})}</h4><ul>
         <li>${S({pt:"<b>Acima de L8:</b> não precisa de sponsor.",es:"<b>Por encima de L8:</b> no necesita sponsor.",en:"<b>Above L8:</b> no sponsor is required."})}</li>
         <li>${S({pt:"<b>L8 a L13:</b> inclua um sponsor no pedido do Software Catalog.",es:"<b>L8 a L13:</b> incluya un sponsor en la solicitud del Software Catalog.",en:"<b>L8–L13:</b> include a sponsor with your Software Catalog request."})}</li></ul></div>
-      <div class="card"><h4>${S({pt:"Por tipo de WBS",es:"Por tipo de WBS",en:"By WBS type"})}</h4><ul>
-        <li>${S({pt:"<b>Cobrável de cliente:</b> o pedido inicial pode ser aprovado automaticamente.",es:"<b>Facturable a cliente:</b> la solicitud inicial puede aprobarse automáticamente.",en:"<b>Client-chargeable:</b> your initial access request can be automatically approved."})}</li>
-        <li>${S({pt:"<b>Interna:</b> precisa de revisão da sua organização, e o prazo pode variar.",es:"<b>Interna:</b> requiere revisión de su organización, y el plazo puede variar.",en:"<b>Internal:</b> requires review by your organization, and approval timing may vary."})}</li></ul></div>
+      <div class="card"><h4>WBS</h4><ul>
+        <li>${S({pt:"<b>Use uma WBS cobrável de cliente:</b> o pedido inicial pode ser aprovado automaticamente.",es:"<b>Use una WBS facturable a cliente:</b> la solicitud inicial puede aprobarse automáticamente.",en:"<b>Use a client-chargeable WBS:</b> your initial access request can be automatically approved."})}</li></ul></div>
     </div>`
   + `<h3 class="sec">${S({pt:"Acompanhe o status do pedido",es:"Siga el estado de la solicitud",en:"Check your request status"})}</h3>`
   + `<div class="card"><p style="margin-top:0">${S({pt:"Se você está esperando a aprovação, confira o status e veja o que cada um significa:",es:"Si está esperando la aprobación, revise el estado y vea qué significa cada uno:",en:"If you've been waiting for approval, check your status and see what it means:"})}</p>
@@ -875,12 +907,6 @@ function vAcesso(){
         <li><b>AI and Data</b><a href="mailto:AI_Tools_AIandData@accenture.com">AI_Tools_AIandData@accenture.com</a></li>
         <li><b>Technology</b><a href="mailto:AI_Tools_Request_Technology@accenture.com">AI_Tools_Request_Technology@accenture.com</a></li>
       </ul></div>`
-  + `<h3 class="sec">${S({pt:"Pedir o Codex",es:"Solicitar Codex",en:"Request Codex"})}</h3>`
-  + `<div class="card"><span class="pill">Codex</span>
-      <p>${S({pt:"Pedido feito pelo link do botão “Request Codex” do site da parceria.",es:"Solicitud por el enlace del botón “Request Codex” del sitio de la alianza.",en:"Requested through the link behind the partnership site's “Request Codex” button."})}</p>
-      ${btn(LINK.reqCodex, S({pt:"Pedir Codex",es:"Solicitar Codex",en:"Request Codex"}))}</div>`
-  + `<div style="height:12px"></div><div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
-      <li>The Codex access steps (the community description says its pinned posts cover “license/Codex access”): what happens after go.accenture.com/codexrequest, approvals, and whether a ChatGPT Enterprise license is needed first.</li></ul></div>`
   + `<h3 class="sec">${S({pt:"Suporte e diretrizes",es:"Soporte y directrices",en:"Support and guidelines"})}</h3>`
   + `<div class="grid3">
       <div class="card"><span class="pill">Viva Engage</span><h4 style="margin-top:12px">${S({pt:"Pergunte na comunidade",es:"Pregunte en la comunidad",en:"Ask the community"})}</h4>
@@ -895,11 +921,108 @@ function vAcesso(){
     </div>`
   + `<h3 class="sec">${S({pt:"Ainda falta nesta seção",es:"Aún falta en esta sección",en:"Still missing in this section"})}</h3>
      <div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
+       <li>The Codex access steps: what happens after go.accenture.com/codexrequest, how the waves are scheduled (who gets access when), and whether a ChatGPT Enterprise license is needed first.</li>
        <li>Who can request (country or workforce restrictions), if any.</li>
        <li>Which training requirements apply in step 3 (the post says “any applicable training requirements” without listing them).</li>
        <li>License cost, how it is charged to the WBS, and how to track spend, if this applies to ChatGPT Enterprise.</li>
      </ul></div>`
   + `<p class="note">${S({pt:"Fonte",es:"Fuente",en:"Source"})}: ${S({pt:"post fixado “How to Get or Restore Your ChatGPT Enterprise License” na comunidade OpenAI do Viva Engage, recebido em 16/dez/2026.",es:"post fijado “How to Get or Restore Your ChatGPT Enterprise License” en la comunidad OpenAI de Viva Engage, recibido el 16/dic/2026.",en:"the pinned post “How to Get or Restore Your ChatGPT Enterprise License” in the OpenAI community on Viva Engage, received Dec 16, 2026."})} ${ext(LINK.community, S({pt:"Abrir a comunidade",es:"Abrir la comunidad",en:"Open the community"}))}</p>`;
+}
+
+/* ============================================================
+   VIEW — POR QUE AGORA
+   Fontes: anúncio da parceria, 1/dez/2025 (Accenture Newsroom + OpenAI). Nada além do que os dois anúncios dizem.
+   ============================================================ */
+const goBtn = (id, label) => `<a class="wd" style="margin-top:12px" onclick="go('${id}')">${label} →</a>`;
+function vContexto(){
+  const ext = (u, txt) => `<a href="${u}" target="_blank" rel="noopener">${txt}</a>`;
+  return head(
+    S({pt:"Contexto", es:"Contexto", en:"Context"}),
+    S({pt:"Por que agora", es:"Por qué ahora", en:"Why now"}),
+    S({pt:"Em 1º de dezembro de 2025, Accenture e OpenAI anunciaram uma parceria para ajudar as empresas a levar a IA agêntica para o centro do negócio. A OpenAI passou a ser um dos principais parceiros de IA da Accenture para a próxima geração de serviços com IA. E a Accenture começa por ela mesma: dezenas de milhares de profissionais recebem o ChatGPT Enterprise, e a firma quer ter o maior número de profissionais capacitados pelas OpenAI Certifications.",
+       es:"El 1 de diciembre de 2025, Accenture y OpenAI anunciaron una alianza para ayudar a las empresas a llevar la IA agéntica al centro del negocio. OpenAI pasó a ser uno de los principales socios de IA de Accenture para la próxima generación de servicios con IA. Y Accenture empieza por sí misma: decenas de miles de profesionales reciben ChatGPT Enterprise, y la firma quiere tener el mayor número de profesionales capacitados con las OpenAI Certifications.",
+       en:"On December 1, 2025, Accenture and OpenAI announced a partnership to help enterprises bring agentic AI into the core of their business. OpenAI became one of Accenture's primary AI partners for its next generation of AI-powered services. And Accenture starts with itself: tens of thousands of its professionals get ChatGPT Enterprise, and the firm aims to have the largest number of professionals upskilled through OpenAI Certifications."}))
+    + `<h3 class="sec">${S({pt:"Por que a parceria", es:"Por qué la alianza", en:"The reasoning behind it"})}</h3>`
+    + `<div class="grid3">
+        <div class="card"><span class="pill">${S({pt:"Clientes",es:"Clientes",en:"Clients"})}</span><h4 style="margin-top:9px">${S({pt:"IA agêntica no centro do negócio",es:"IA agéntica en el centro del negocio",en:"Agentic AI at the core of the business"})}</h4><p>${S({
+          pt:"O objetivo é transformar processos legados em fluxos de trabalho com IA em atendimento ao cliente, cadeia de suprimentos, finanças, RH e outras operações críticas.",
+          es:"El objetivo es transformar procesos heredados en flujos de trabajo con IA en atención al cliente, cadena de suministro, finanzas, RR. HH. y otras operaciones críticas.",
+          en:"The goal is to turn legacy processes into AI-powered workflows in customer service, supply chain, finance, HR and other critical operations."})}</p></div>
+        <div class="card"><span class="pill neu">${S({pt:"Plataforma + setor",es:"Plataforma + sector",en:"Platform + industry"})}</span><h4 style="margin-top:9px">${S({pt:"Cada lado traz o que o outro precisa",es:"Cada lado aporta lo que el otro necesita",en:"Each side brings what the other needs"})}</h4><p>${S({
+          pt:"A OpenAI traz seus produtos enterprise, playbooks de implementação, casos de uso por setor e insights de segurança e implantação. A Accenture traz conhecimento de setores e funções e entrega em escala, levando a OpenAI às maiores empresas.",
+          es:"OpenAI aporta sus productos enterprise, playbooks de implementación, casos de uso por sector e insights de seguridad e implementación. Accenture aporta conocimiento de sectores y funciones y entrega a escala, llevando OpenAI a las mayores empresas.",
+          en:"OpenAI brings its enterprise products, implementation playbooks, industry use cases, and security and deployment insights. Accenture brings industry and function knowledge and delivery at scale, taking OpenAI to the largest enterprises."})}</p></div>
+        <div class="card"><span class="pill ok">${S({pt:"Accenture primeiro",es:"Accenture primero",en:"Accenture first"})}</span><h4 style="margin-top:9px">${S({pt:"Usar antes de vender",es:"Usar antes de vender",en:"Use it before selling it"})}</h4><p>${S({
+          pt:"A Accenture incorpora a tecnologia da OpenAI no próprio trabalho de consultoria, operações e entrega, e aplica o que aprende para ajudar os clientes a escalar a adoção. É por isso que o seu acesso e a sua certificação importam.",
+          es:"Accenture incorpora la tecnología de OpenAI en su propio trabajo de consultoría, operaciones y entrega, y aplica lo que aprende para ayudar a los clientes a escalar la adopción. Por eso su acceso y su certificación importan.",
+          en:"Accenture embeds OpenAI technology in its own consulting, operations and delivery work, then applies what it learns to help clients scale adoption. That's why your access and your certification matter."})}</p></div>
+      </div>`
+    + `<h3 class="sec">${S({pt:"O que foi anunciado", es:"Qué se anunció", en:"What was announced"})}</h3>`
+    + `<div class="grid2">
+        <div class="card"><span class="pill">${S({pt:"Parceria",es:"Alianza",en:"Partnership"})}</span><h4 style="margin-top:9px">${S({pt:"Um dos principais parceiros de IA da Accenture",es:"Uno de los principales socios de IA de Accenture",en:"One of Accenture's primary AI partners"})}</h4><p>${S({
+          pt:"A OpenAI está na base da próxima geração de serviços com IA da Accenture. As duas empresas também vão desenhar e entregar funções de front e back office em escala global para a própria OpenAI crescer.",
+          es:"OpenAI está en la base de la próxima generación de servicios con IA de Accenture. Ambas empresas también diseñarán y entregarán funciones de front y back office a escala global para que la propia OpenAI crezca.",
+          en:"OpenAI sits at the base of Accenture's next generation of AI-powered services. The two firms will also design and deliver globally scaled front- and back-office functions to help OpenAI itself scale."})}</p></div>
+        <div class="card"><span class="pill neu">${S({pt:"Licenças",es:"Licencias",en:"Licenses"})}</span><h4 style="margin-top:9px">${S({pt:"ChatGPT Enterprise para dezenas de milhares",es:"ChatGPT Enterprise para decenas de miles",en:"ChatGPT Enterprise for tens of thousands"})}</h4><p>${S({
+          pt:"Profissionais da Accenture recebem o ChatGPT Enterprise para o trabalho de consultoria, operações e entrega, interno e com clientes.",
+          es:"Profesionales de Accenture reciben ChatGPT Enterprise para el trabajo de consultoría, operaciones y entrega, interno y con clientes.",
+          en:"Accenture professionals get ChatGPT Enterprise for consulting, operations and delivery work, both internal and client-facing."})}</p>${goBtn("acesso", S({pt:"Pedir acesso",es:"Solicitar acceso",en:"Request access"}))}</div>
+        <div class="card"><span class="pill ok">${S({pt:"Certificações",es:"Certificaciones",en:"Certifications"})}</span><h4 style="margin-top:9px">${S({pt:"O maior grupo capacitado pela OpenAI",es:"El mayor grupo capacitado por OpenAI",en:"The largest group upskilled by OpenAI"})}</h4><p>${S({
+          pt:"A Accenture se compromete a ter o maior número de profissionais capacitados pelas OpenAI Certifications.",
+          es:"Accenture se compromete a tener el mayor número de profesionales capacitados con las OpenAI Certifications.",
+          en:"Accenture commits to having the largest number of professionals upskilled through OpenAI Certifications."})}</p>${goBtn("certs", S({pt:"Ver certificações",es:"Ver certificaciones",en:"See certifications"}))}</div>
+        <div class="card"><span class="pill">${S({pt:"Programa para clientes",es:"Programa para clientes",en:"Client program"})}</span><h4 style="margin-top:9px">${S({pt:"Programa flagship de IA para clientes",es:"Programa flagship de IA para clientes",en:"Flagship AI client program"})}</h4><p>${S({
+          pt:"Soluções co-desenvolvidas que unem os produtos enterprise da OpenAI à expertise setorial da Accenture, com foco em serviços financeiros, saúde, setor público e varejo. A Accenture vai usar o OpenAI AgentKit para desenhar, testar e implantar agentes de IA sob medida.",
+          es:"Soluciones co-desarrolladas que unen los productos enterprise de OpenAI con la expertise sectorial de Accenture, con foco en servicios financieros, salud, sector público y retail. Accenture usará OpenAI AgentKit para diseñar, probar e implementar agentes de IA a medida.",
+          en:"Co-developed solutions that combine OpenAI's enterprise products with Accenture's industry expertise, focused on financial services, healthcare, public sector and retail. Accenture will use OpenAI AgentKit to design, test and deploy custom AI agents for clients."})}</p></div>
+      </div>`
+    + `<h3 class="sec">${S({pt:"O que muda para você", es:"Qué cambia para usted", en:"What changes for you"})}</h3>`
+    + `<div class="grid2">
+        <div class="card"><span class="pill">${S({pt:"Credencial",es:"Credencial",en:"Credential"})}</span><h4 style="margin-top:9px">${S({pt:"Sua certificação soma para uma meta da firma",es:"Su certificación suma a una meta de la firma",en:"Your certification adds to a firm goal"})}</h4><p>${S({
+          pt:"A meta de ter o maior número de profissionais capacitados pelas OpenAI Certifications está no anúncio. Cada pessoa que se certifica conta para ela.",
+          es:"La meta de tener el mayor número de profesionales capacitados con las OpenAI Certifications está en el anuncio. Cada persona que se certifica cuenta para ella.",
+          en:"The goal of the largest number of professionals upskilled through OpenAI Certifications is in the announcement. Everyone who certifies counts toward it."})}</p></div>
+        <div class="card"><span class="pill neu">${S({pt:"Acesso",es:"Acceso",en:"Access"})}</span><h4 style="margin-top:9px">${S({pt:"O ChatGPT Enterprise faz parte do plano",es:"ChatGPT Enterprise es parte del plan",en:"ChatGPT Enterprise is part of the plan"})}</h4><p>${S({
+          pt:"Levar o ChatGPT Enterprise a dezenas de milhares de profissionais é um dos compromissos da parceria. O pedido segue os 4 passos da seção Pedir acesso.",
+          es:"Llevar ChatGPT Enterprise a decenas de miles de profesionales es uno de los compromisos de la alianza. La solicitud sigue los 4 pasos de la sección Solicitar acceso.",
+          en:"Rolling out ChatGPT Enterprise to tens of thousands of professionals is one of the partnership's commitments. Requesting it follows the 4 steps in Request access."})}</p></div>
+      </div>`
+    + `<h3 class="sec">${S({pt:"Ainda falta nesta seção",es:"Aún falta en esta sección",en:"Still missing in this section"})}</h3>
+       <div class="todo"><span class="k">${S({pt:"Enviar",es:"Enviar",en:"Send"})}</span><ul>
+         <li>What Accenture's OpenAI Business Group is (scope, when it was formed). The community's pinned post names it but doesn't describe it, and the announcements don't mention it.</li>
+         <li>Whether OpenAI badges or certifications count for Accenture beyond the announcement's goal (e.g., toward a partner tier or a personal target).</li>
+         <li>Any free period, voucher or cost rule for OpenAI training or certifications.</li>
+         <li>Whether learning requires a ChatGPT or Codex license, or can start without one.</li>
+       </ul></div>`
+    + `<p class="note">${S({pt:"Fontes",es:"Fuentes",en:"Sources"})}: ${ext(LINK.newsroom, S({pt:"anúncio oficial da parceria, Accenture Newsroom, 1/dez/2025",es:"anuncio oficial de la alianza, Accenture Newsroom, 1/dic/2025",en:"official partnership announcement, Accenture Newsroom, Dec 1, 2025"}))} · ${ext(LINK.openaiNews, S({pt:"“Accenture and OpenAI accelerate enterprise AI success”, OpenAI, 1/dez/2025",es:"“Accenture and OpenAI accelerate enterprise AI success”, OpenAI, 1/dic/2025",en:"“Accenture and OpenAI accelerate enterprise AI success”, OpenAI, Dec 1, 2025"}))}</p>`;
+}
+
+/* ============================================================
+   VIEW — COMUNIDADE E APOIO
+   A comunidade OpenAI no Viva Engage é o único link de comunidade e suporte (confirmado em 18/dez/2026).
+   ============================================================ */
+function vApoio(){
+  return head(
+    S({pt:"Comunidade", es:"Comunidad", en:"Community"}),
+    S({pt:"Comunidade e apoio", es:"Comunidad y apoyo", en:"Community and support"}),
+    S({pt:"Existe um único lugar para comunidade e suporte sobre OpenAI na Accenture: a comunidade OpenAI no Viva Engage. Comece por lá.",
+       es:"Hay un único lugar para comunidad y soporte sobre OpenAI en Accenture: la comunidad OpenAI en Viva Engage. Empiece por ahí.",
+       en:"There's one place for OpenAI community and support at Accenture: the OpenAI community on Viva Engage. Start there."}))
+  + `<div class="grid2" style="margin-top:22px"><div class="card"><span class="pill">Viva Engage</span>
+      <h4 style="margin-top:9px">${S({pt:"Comunidade OpenAI",es:"Comunidad OpenAI",en:"OpenAI community"})}</h4>
+      <p>${S({pt:"O ponto central de notícias e suporte sobre OpenAI e ChatGPT Enterprise. É conduzida pelo CIO em parceria com o OpenAI Business Group da Accenture.",
+              es:"El punto central de noticias y soporte sobre OpenAI y ChatGPT Enterprise. La lidera el CIO en alianza con el OpenAI Business Group de Accenture.",
+              en:"Your hub for OpenAI and ChatGPT Enterprise news and support. It's led by CIO in partnership with Accenture's OpenAI Business Group."})}</p>
+      ${btn(LINK.community, S({pt:"Entrar na comunidade",es:"Entrar a la comunidad",en:"Join the community"}))}</div>
+    <div class="card"><h4>${S({pt:"O que você encontra lá",es:"Qué encuentra ahí",en:"What you'll find there"})}</h4><ul>
+      <li>${S({pt:"<b>Posts fixados</b> sobre o acesso à licença do ChatGPT Enterprise e ao Codex.",es:"<b>Posts fijados</b> sobre el acceso a la licencia de ChatGPT Enterprise y a Codex.",en:"<b>Pinned posts</b> on ChatGPT Enterprise license and Codex access."})}</li>
+      <li>${S({pt:"<b>Recursos principais:</b> guias e treinamentos.",es:"<b>Recursos clave:</b> guías y formación.",en:"<b>Key resources:</b> guides and training."})}</li>
+      <li>${S({pt:"<b>Respostas em até 24 horas:</b> especialistas da OpenAI acompanham a comunidade.",es:"<b>Respuestas en un plazo de 24 horas:</b> expertos de OpenAI siguen la comunidad.",en:"<b>Answers within 24 hours:</b> OpenAI experts monitor the community."})}</li>
+    </ul></div></div>`
+  + `<div class="info"><span class="callout-h">${S({pt:"Na dúvida, pergunte lá",es:"Ante la duda, pregunte ahí",en:"When in doubt, ask there"})}</span>${S({
+      pt:"Se algum passo deste guia não estiver claro ou tiver mudado, poste a dúvida na comunidade. Para problemas técnicos com uma licença já concedida, veja o incidente descrito em Pedir acesso.",
+      es:"Si algún paso de esta guía no está claro o cambió, publique la duda en la comunidad. Para problemas técnicos con una licencia ya otorgada, vea el incidente descrito en Solicitar acceso.",
+      en:"If a step in this guide isn't clear or has changed, post your question in the community. For technical problems with a license you already have, see the incident route in Request access."})}</div>`;
 }
 
 function vOutline(id){
@@ -918,9 +1041,11 @@ function vOutline(id){
 /* ============================================================
    RENDER
    ============================================================ */
-const RENDER = {provedores:vProvedores, catalogo:vCatalogo};
+const RENDER = {trilhas:vTrilhas, catalogo:vCatalogo};
 Object.keys(OUTLINES).forEach(id => { RENDER[id] = () => vOutline(id); });
 RENDER.acesso = vAcesso;
+RENDER.contexto = vContexto;
+RENDER.apoio = vApoio;
 
 function renderNav(){
   document.getElementById("brandH").textContent = t(UI.brandH);
